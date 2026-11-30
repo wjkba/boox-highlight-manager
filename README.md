@@ -31,7 +31,7 @@ Revisit highlights with daily review and organize them into custom lists.
 
 ## PRs and issues are welcome
 
-Contributions are welcome. Please open an [issue](https://github.com/wjkba/onyx-boox-highlight-manager/issues) to report a bug or suggest an improvement, or submit a [pull request](https://github.com/wjkba/onyx-boox-highlight-manager/pulls) with a proposed change.
+Contributions are welcome. Please open an [issue](https://github.com/wjkba/boox-highlight-manager/issues) to report a bug or suggest an improvement, or submit a [pull request](https://github.com/wjkba/boox-highlight-manager/pulls) with a proposed change.
 
 ## Development
 
