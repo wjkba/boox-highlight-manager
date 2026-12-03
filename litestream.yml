@@ -1,0 +1,6 @@
+# Used by the optional `litestream` service in compose.yaml.
+dbs:
+  - path: /data/highlights.db
+    replicas:
+      - url: s3://your-bucket/highlights
+        # endpoint: https://s3.eu-central-003.backblazeb2.com  # for non-AWS S3-compatible storage
