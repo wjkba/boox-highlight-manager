@@ -2,6 +2,7 @@ import { BiAdjust } from "react-icons/bi";
 import { Link, useLocation } from "react-router-dom";
 import { metaTextClasses } from "@/components/ui/styles";
 import { PRIMARY_NAV, SECONDARY_NAV, isNavItemActive, type NavItem } from "./nav-items";
+import { SyncStatusText } from "./sync-status";
 import { useTheme } from "./use-theme";
 
 const rowClasses = "flex min-h-11 w-full items-center gap-3 p-2";
@@ -68,6 +69,7 @@ export default function SidebarMenu() {
       >
         Highlights
       </Link>
+      <SyncStatusText className="-mt-5 mb-6 px-2" />
       <ul>
         {PRIMARY_NAV.map((item) => (
           <SidebarLink key={item.to} item={item} pathname={pathname} />

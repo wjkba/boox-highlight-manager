@@ -1,6 +1,6 @@
 import { useHighlightBooks } from "../hooks";
 import HighlightCard from "./highlight-card";
-import { type Highlight } from "@/lib/db/types";
+import { type Highlight } from "@/lib/store";
 
 interface HighlightListProps {
   highlights: Highlight[];

@@ -1,4 +1,4 @@
-import { updateBook, deleteBook, deleteBookHighlights } from "../api";
+import { updateBook, deleteBook } from "../api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import BookOptions from "./book-options";
@@ -53,7 +53,6 @@ export default function BookCard({
 
   async function handleDeleteConfirm(event: React.FormEvent) {
     event.preventDefault();
-    await deleteBookHighlights(bookId);
     await deleteBook(bookId);
     handleCancel();
   }

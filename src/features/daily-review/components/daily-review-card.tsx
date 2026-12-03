@@ -1,4 +1,4 @@
-import type { Book } from "@/lib/db/types";
+import type { Book } from "@/lib/store";
 import type { MouseEvent } from "react";
 import { BiDotsVerticalRounded, BiSolidStar, BiStar } from "react-icons/bi";
 import {

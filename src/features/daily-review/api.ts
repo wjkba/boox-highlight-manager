@@ -1,16 +1,13 @@
-import { completeDailyReview as persistDailyReview, db, deleteHighlights as removeHighlights } from "@/lib/db/client";
+import { store } from "@/lib/store";
 
-export const getReviewBook = (bookId: number) => db.books.get(bookId);
-export const setHighlightStarred = (highlightId: number, starred: boolean) => db.highlights.update(highlightId, { starred });
-export const markHighlightsReviewed = (ids: number[], date: string) => Promise.all(ids.map((id) => db.highlights.update(id, { lastReviewed: date })));
-export const deleteHighlights = (highlightIds: number[]) => removeHighlights(highlightIds);
-export const completeDailyReview = (reviewedIds: number[], date: string, deletedIds: number[]) =>
-  persistDailyReview(reviewedIds, date, deletedIds);
+export const getReviewBook = (bookId: number) => store.getBook(bookId);
+export const setHighlightStarred = (highlightId: number, starred: boolean) => store.updateHighlight(highlightId, { starred });
+export const completeDailyReview = store.completeDailyReview;
 
 export async function getDailyReviewQuotes() {
   const reviewDelay: number = getReviewDelay();
   const cardsPerReview: number = getCardsPerReview();
-  const highlights = await db.highlights.toArray();
+  const highlights = await store.getHighlights("date", "asc");
   const localExcludedBooks = localStorage.getItem("excludedBooks");
   const excludedBooks = localExcludedBooks
     ? JSON.parse(localExcludedBooks)

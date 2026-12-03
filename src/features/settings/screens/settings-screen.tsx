@@ -3,6 +3,7 @@ import Button from "@/components/ui/button";
 import Switch from "@/components/ui/switch";
 import ExcludeSettings from "../components/exclude-settings";
 import Page from "@/components/ui/page";
+import { AccountSettings } from "@/components/layout/sync-status";
 import {
   errorTextClasses,
   metaTextClasses,
@@ -185,6 +186,7 @@ export default function SettingsPage() {
   return (
     <Page title="Settings" width="narrow">
       <div className="flex flex-col gap-8">
+        <AccountSettings />
 
         <fieldset className="m-0 min-w-0 border-0 p-0">
           <legend className={legendClasses}>
