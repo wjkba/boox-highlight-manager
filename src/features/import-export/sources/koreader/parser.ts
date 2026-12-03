@@ -1,4 +1,4 @@
-import type { NewHighlight } from "@/lib/db/types";
+import type { NewHighlight } from "@/lib/store";
 import type { ParsedBook } from "../types";
 
 type KoReaderEntry = { text?: unknown; time?: unknown };

@@ -1,2 +1,2 @@
-import { db } from "@/lib/db/client";
-export const getSettingsBooks = () => db.books.toArray();
+import { store } from "@/lib/store";
+export const getSettingsBooks = () => store.getBooks();

@@ -10,6 +10,7 @@ import {
   sectionTitleClasses,
 } from "@/components/ui/styles";
 import { SECONDARY_NAV } from "./nav-items";
+import { SyncStatusText } from "./sync-status";
 import { useTheme } from "./use-theme";
 
 const rowClasses = "flex min-h-16 w-full items-center gap-4 p-4 text-left";
@@ -43,6 +44,7 @@ export default function MoreScreen() {
   return (
     <Page title="More" width="narrow">
       <div className="grid gap-8">
+        <SyncStatusText />
         {SECONDARY_NAV.map((group) => (
           <Group key={group.title} title={group.title}>
             {group.items.map((item) => {

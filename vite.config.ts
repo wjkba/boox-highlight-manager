@@ -7,6 +7,10 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      workbox: {
+        // Sign-in and API routes belong to the self-hosted server, not the app shell.
+        navigateFallbackDenylist: [/^\/auth\//, /^\/api\//],
+      },
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
       manifest: {
         name: "Highlight Manager",
@@ -27,6 +31,13 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // `pnpm server` + `pnpm dev:server` develops the self-hosted build against a local server.
+    proxy: {
+      "/api": "http://localhost:8080",
+      "/auth": "http://localhost:8080",
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
