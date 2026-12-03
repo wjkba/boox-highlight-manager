@@ -1,6 +1,6 @@
 import { parse } from "date-fns";
 import type { ParsedBook } from "../types";
-import type { NewHighlight } from "@/lib/db/types";
+import type { NewHighlight } from "@/lib/store";
 
 const HIGHLIGHT_BREAK = "-------------------";
 

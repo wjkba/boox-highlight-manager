@@ -1,3 +1,3 @@
-import { useLiveQuery } from "dexie-react-hooks";
+import { useStoreQuery } from "@/lib/store";
 import { getSettingsBooks } from "./api";
-export const useSettingsBooks = () => useLiveQuery(getSettingsBooks);
+export const useSettingsBooks = () => useStoreQuery(getSettingsBooks);

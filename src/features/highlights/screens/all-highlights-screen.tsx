@@ -7,7 +7,7 @@ import Page from "@/components/ui/page";
 import { useEffect, useState } from "react";
 import type { ElementType } from "react";
 import { ScrollRestoration } from "react-router-dom";
-import { type Highlight } from "@/lib/db/types";
+import { type Highlight } from "@/lib/store";
 
 export default function AllHighlightsPage({ UploadBooxComponent }: { UploadBooxComponent: ElementType }) {
   const [sortOption, setSortOption] = useState("dateHighlighted");

@@ -1,8 +1,7 @@
 import { useExportBooks } from "../hooks";
-import { getBookHighlightsForExport, getExportBook } from "../api";
+import { exportDatabaseJson, getBookHighlightsForExport, getExportBook } from "../api";
 import { useRef, useState } from "react";
 import { saveAs } from "file-saver";
-import { exportDbToString } from "@/lib/storage/export-db";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import Select from "@/components/ui/select";
@@ -67,7 +66,7 @@ export default function ExportPage() {
     setMessage(null);
     setErrorMessage(null);
     try {
-      const jsonDbString = await exportDbToString();
+      const jsonDbString = await exportDatabaseJson();
       saveAs(
         new Blob([jsonDbString], { type: "application/json" }),
         "MyHighlightsDB.json",

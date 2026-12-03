@@ -1,7 +1,7 @@
 import { useList, useListBooks } from "../hooks";
 import { getListHighlights } from "../api";
 import type { ElementType } from "react";
-import { Book, Highlight, List } from "@/lib/db/types";
+import { Book, Highlight, List } from "@/lib/store";
 import { useEffect, useState } from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 import Page from "@/components/ui/page";

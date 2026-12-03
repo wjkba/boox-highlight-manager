@@ -1,4 +1,4 @@
-import { replaceDatabaseFromJson } from "@/lib/storage/export-db";
+import { replaceDatabaseFromJson } from "../api";
 import React, { useState } from "react";
 import Button from "@/components/ui/button";
 import {
