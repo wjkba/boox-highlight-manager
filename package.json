@@ -12,9 +12,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:server": "VITE_BACKEND=server vite",
+    "server": "pnpm --filter @boox-highlights/server dev",
+    "test": "pnpm --filter @boox-highlights/server test"
   },
   "dependencies": {
+    "@boox-highlights/shared": "workspace:*",
     "date-fns": "^3.6.0",
     "dexie": "^4.4.4",
     "dexie-react-hooks": "^1.1.7",
