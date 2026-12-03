@@ -45,3 +45,7 @@ android/.settings/
 android/app/.classpath
 android/app/.project
 android/app/.settings/
+
+# Self-hosted server data
+server/data/
+data/
