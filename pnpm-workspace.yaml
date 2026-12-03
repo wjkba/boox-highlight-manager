@@ -1,3 +1,6 @@
+packages:
+  - shared
+  - server
 allowBuilds:
   esbuild: true
 minimumReleaseAge: 1440
