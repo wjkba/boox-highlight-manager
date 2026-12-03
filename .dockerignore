@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+dev-dist
+android
+.git
+.github
+**/data
+*.log
+.env*
+assets
