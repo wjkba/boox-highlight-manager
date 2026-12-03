@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type NewHighlight } from "@/lib/db/types";
+import { type NewHighlight } from "@/lib/store";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "@/components/ui/button";
 import {

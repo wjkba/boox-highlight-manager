@@ -4,7 +4,7 @@ import HighlightCardOptions, {
   type CardOptions,
 } from "./highlight-card-options";
 import { useHighlightCardEditStore } from "../highlight-card-store";
-import { type Book } from "@/lib/db/types";
+import { type Book } from "@/lib/store";
 import Button from "@/components/ui/button";
 import {
   activeCardClasses,

@@ -1,35 +1,9 @@
-import { db } from "@/lib/db/client";
 import Dexie from "dexie";
 import * as IDBExportImport from "indexeddb-export-import";
-import type { Book, Highlight, List } from "@/lib/db/types";
+import type { Book, Highlight, List } from "../types";
+import { DATABASE_NAME, DATABASE_SCHEMA, DATABASE_VERSION, type LocalDatabase } from "./schema";
 
-async function exportToJson(db: IDBDatabase): Promise<string> {
-  return new Promise((resolve, reject) => {
-    IDBExportImport.exportToJsonString(db, (err: Error, jsonString: string) => {
-      if (err) {
-        reject(err);
-      } else {
-        console.log("Exported as JSON: " + jsonString);
-        resolve(jsonString);
-      }
-    });
-  });
-}
-
-export async function clearDatabase(db: IDBDatabase): Promise<void> {
-  return new Promise((resolve, reject) => {
-    IDBExportImport.clearDatabase(db, (err: Error) => {
-      if (err) {
-        reject(err);
-      } else {
-        console.log("Database cleared successfully");
-        resolve();
-      }
-    });
-  });
-}
-
-export async function importFromJson(
+async function importFromJson(
   db: IDBDatabase,
   jsonString: string
 ): Promise<void> {
@@ -38,7 +12,6 @@ export async function importFromJson(
       if (err) {
         reject(err);
       } else {
-        console.log("Imported data successfully");
         resolve();
       }
     });
@@ -66,7 +39,7 @@ function createStagingDatabaseName(): string {
     randomValues[0] = Math.floor(Math.random() * 0x100000000);
     randomValues[1] = Math.floor(Math.random() * 0x100000000);
   }
-  return `HighlightsDatabase-import-${Date.now().toString(36)}-${stagingDatabaseSequence.toString(36)}-${randomValues[0].toString(36)}-${randomValues[1].toString(36)}`;
+  return `${DATABASE_NAME}-import-${Date.now().toString(36)}-${stagingDatabaseSequence.toString(36)}-${randomValues[0].toString(36)}-${randomValues[1].toString(36)}`;
 }
 
 function readSnapshot(jsonString: string): DatabaseSnapshot {
@@ -102,7 +75,10 @@ function readSnapshot(jsonString: string): DatabaseSnapshot {
   }
   return {
     books,
-    highlights,
+    // Backups from before daily review have no lastReviewed; null means "never reviewed".
+    highlights: highlights.map((highlight) =>
+      typeof highlight.lastReviewed === "string" ? highlight : { ...highlight, lastReviewed: null },
+    ),
     lists,
   };
 }
@@ -111,14 +87,10 @@ function readSnapshot(jsonString: string): DatabaseSnapshot {
  * Validates in a disposable IndexedDB first, then replaces all tables in one
  * Dexie transaction. A failed transaction rolls back, leaving the old data.
  */
-export async function replaceDatabaseFromJson(jsonString: string): Promise<void> {
+export async function replaceDatabaseFromJson(db: LocalDatabase, jsonString: string): Promise<void> {
   const snapshot = readSnapshot(jsonString);
   const staging = new Dexie(createStagingDatabaseName());
-  staging.version(3).stores({
-    highlights: "++id, bookId, quote, starred, date, dateAdded, lastReviewed, lists",
-    books: "++id, bookTitle, bookAuthor",
-    lists: "++id, name, highlightIds",
-  });
+  staging.version(DATABASE_VERSION).stores(DATABASE_SCHEMA);
 
   try {
     await staging.open();
@@ -154,7 +126,12 @@ export async function replaceDatabaseFromJson(jsonString: string): Promise<void>
   }
 }
 
-export async function exportDbToString(): Promise<string> {
-  await db.open();
-  return exportToJson(db.backendDB());
+/** Backup in the same `{ books, highlights, lists }` shape the import reads. */
+export async function exportDatabaseJson(db: LocalDatabase): Promise<string> {
+  const snapshot = await db.transaction("r", db.books, db.highlights, db.lists, async () => ({
+    books: await db.books.toArray(),
+    highlights: await db.highlights.toArray(),
+    lists: await db.lists.toArray(),
+  }));
+  return JSON.stringify(snapshot);
 }

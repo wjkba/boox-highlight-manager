@@ -11,7 +11,7 @@ import {
   useHighlightCardEditStore,
   useHighlightCardOptionsStore,
 } from "../highlight-card-store";
-import { List } from "@/lib/db/types";
+import { List } from "@/lib/store";
 import { useState } from "react";
 import {
   BiDotsVerticalRounded,

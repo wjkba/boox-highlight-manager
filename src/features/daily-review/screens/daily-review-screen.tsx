@@ -7,7 +7,7 @@ import {
   updateStreak,
 } from "../api";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Highlight } from "@/lib/db/types";
+import { Highlight } from "@/lib/store";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import EmptyState from "@/components/ui/empty-state";

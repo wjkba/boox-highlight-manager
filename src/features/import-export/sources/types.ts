@@ -1,4 +1,4 @@
-import type { NewHighlight } from "@/lib/db/types";
+import type { NewHighlight } from "@/lib/store";
 
 /** The common result produced by every import source. */
 export type ParsedBook = {

@@ -8,7 +8,7 @@ import {
   metaTextClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
-import type { NewHighlight } from "@/lib/db/types";
+import type { NewHighlight } from "@/lib/store";
 import { importHighlights } from "../api";
 import { parseKoreaderFile } from "../sources";
 
