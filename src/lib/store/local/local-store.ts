@@ -1,5 +1,6 @@
 import Dexie, { liveQuery } from "dexie";
 import type { HighlightStore } from "../store";
+import { reviewDayId, SETTING_RECORD_IDS, settingRecords, settingsFromRecords } from "../settings";
 import type { Book, Highlight, List } from "../types";
 import { exportDatabaseJson, replaceDatabaseFromJson } from "./backup";
 import { DATABASE_NAME, DATABASE_SCHEMA, DATABASE_VERSION, type LocalDatabase } from "./schema";
@@ -68,11 +69,12 @@ export function createDexieStore(db: LocalDatabase): HighlightStore {
         await removeFromLists(highlightIds);
         await db.highlights.bulkDelete(highlightIds);
       }),
-    completeDailyReview: (reviewedIds, reviewedDate, deletedIds) =>
-      db.transaction("rw", db.lists, db.highlights, async () => {
+    completeDailyReview: (reviewedIds, reviewedDate, deletedIds, day) =>
+      db.transaction("rw", db.lists, db.highlights, db.reviewDays, async () => {
         await Promise.all(reviewedIds.map((id) => db.highlights.update(id, { lastReviewed: reviewedDate })));
         await removeFromLists(deletedIds);
         await db.highlights.bulkDelete(deletedIds);
+        await db.reviewDays.put({ id: reviewDayId(day), date: day, skipped: false });
       }),
     importHighlights: (bookTitle, bookAuthor, highlights) =>
       db.transaction("rw", db.books, db.highlights, async () => {
@@ -113,6 +115,17 @@ export function createDexieStore(db: LocalDatabase): HighlightStore {
       await db.lists.update(listId, changes);
     },
     deleteList: (listId) => db.lists.delete(listId),
+
+    getSettings: async () => settingsFromRecords(await db.settings.bulkGet(SETTING_RECORD_IDS)),
+    updateSettings: async (changes) => {
+      await db.settings.bulkPut(settingRecords(changes));
+    },
+    getReviewDays: () => db.reviewDays.toArray(),
+    setReviewDay: async (day, state) => {
+      const id = reviewDayId(day);
+      if (state === null) await db.reviewDays.delete(id);
+      else await db.reviewDays.put({ id, date: day, skipped: state === "skipped" });
+    },
 
     exportJson: () => exportDatabaseJson(db),
     replaceFromJson: (json) => replaceDatabaseFromJson(db, json),

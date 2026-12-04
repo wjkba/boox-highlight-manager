@@ -1,9 +1,11 @@
 import { useObservable } from "dexie-react-hooks";
+import { moveLegacySettings } from "./legacy-settings";
 import { createLocalStore } from "./local/local-store";
 import type { HighlightStore } from "./store";
 import { createSyncedStore, type SyncEngine } from "./sync";
 
-export type { Book, Highlight, List, NewHighlight } from "./types";
+export type { Book, Highlight, List, NewHighlight, ReviewDay, Settings } from "./types";
+export { DEFAULT_SETTINGS, SETTING_LIMITS, toLocalDay } from "./settings";
 export type { HighlightSortField, HighlightStore, SortOrder, StoreObservable } from "./store";
 export { useSyncStatus, type SyncState, type SyncStatus } from "./sync";
 
@@ -33,6 +35,8 @@ const backend = createBackend();
 export const store: HighlightStore = backend.store;
 /** Server sync, or null in the browser-only build. */
 export const sync: SyncEngine | null = backend.sync;
+
+void moveLegacySettings(store);
 
 /** Live result of `querier`: undefined while loading, refreshed when the data changes. */
 export function useStoreQuery<T>(querier: () => Promise<T>, deps: unknown[] = []): T | undefined {
