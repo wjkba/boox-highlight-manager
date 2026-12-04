@@ -1,0 +1,54 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary: people who read on an Onyx Boox (NeoReader) or with KOReader and want to keep, organize and revisit the passages they highlight. They import exports from their reader, browse by book, group highlights into lists, star favorites, and come back through a daily review.
+
+Secondary: self-hosters who want the same library on their phone, e-reader and desktop, and run the sync server themselves.
+
+## Product Purpose
+
+A local-first highlight manager: import, organize, review and export reading highlights without depending on a cloud service. Success means a reader's highlights are easy to find again, get revisited through daily review, and stay fully under the reader's control.
+
+## Positioning
+
+Built around e-reader exports (Onyx Boox and KOReader JSON) and local-first ownership. The browser-only version never talks to a server; multi-device sync is available only from a server the user runs themselves.
+
+## Operating Context
+
+- Highlights come from an Onyx Boox export or a KOReader JSON export; the user confirms book details before saving.
+- Used on desktop, phone, and in e-reader browsers.
+- Two builds of the same app: the browser-only version at booxmanager.netlify.app (data in the browser's IndexedDB, no account), and the self-hosted build (Docker image with Bun, Hono and SQLite) that keeps a full local copy on each device, works offline and syncs in the background. Sign-in on the self-hosted build goes through a reverse proxy or OpenID Connect (beta).
+- Moving between builds happens through backup export and restore.
+
+## Capabilities and Constraints
+
+- Screens: home, all highlights, add highlight, books and book detail, highlight detail, lists and list detail, starred, import, export, settings, daily review (with a streak), about, help, more.
+- Installable as a PWA.
+- Backup files must stay importable by both builds.
+- E-ink is a hard constraint: every screen must work in an e-reader browser. `EINK_UI_STYLE_GUIDE.md` holds the rules.
+- Version 0.x; 1.0 is not reached yet.
+
+## Brand Commitments
+
+- Name: Onyx Boox Highlight Manager. The self-hosted image is published as `ghcr.io/wjkba/boox-highlight-manager`.
+- Open source; issues and pull requests are welcome.
+
+## Evidence on Hand
+
+- Desktop screenshot: `assets/preview.png`.
+- App icons in `public/`.
+- No testimonials, user counts or press exist; future work must not invent them.
+
+## Product Principles
+
+1. Local-first ownership: the reader's data lives on their devices, and the browser-only version never needs a server.
+2. Never break existing users: changes keep existing browser libraries and backup files working.
+3. E-ink is a first-class target, not an afterthought: a screen that fails on an e-reader browser is not done.
+4. Self-hosting is optional: sync adds to the app without changing the browser-only experience.
