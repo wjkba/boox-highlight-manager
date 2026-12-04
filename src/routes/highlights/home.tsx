@@ -1,14 +1,14 @@
 import { HomeScreen } from "@/features/highlights";
 import { ImportDatabase, UploadBoox } from "@/features/import-export";
-import { getCurrentStreak, isDailyReviewCompleted } from "@/features/daily-review";
+import { useReviewStatus } from "@/features/daily-review";
 
 export default function HomeRoute() {
+  const reviewStatus = useReviewStatus();
   return (
     <HomeScreen
       ImportDatabaseComponent={ImportDatabase}
       UploadBooxComponent={UploadBoox}
-      getCurrentStreak={getCurrentStreak}
-      isDailyReviewCompleted={isDailyReviewCompleted}
+      reviewStatus={reviewStatus}
     />
   );
 }

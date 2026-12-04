@@ -17,7 +17,11 @@ export function createSyncedStore(options: SyncEngineOptions & { databaseName?: 
   // The engine doesn't exist yet when the middleware is created.
   let notify = () => {};
   db.use(changeTrackingMiddleware(() => notify()));
-  db.version(SYNC_DATABASE_VERSION).stores(SYNC_DATABASE_SCHEMA);
+  db.version(SYNC_DATABASE_VERSION)
+    .stores(SYNC_DATABASE_SCHEMA)
+    // An older app version skipped collections it didn't know and moved its
+    // cursor past them, so pull everything again to pick those records up.
+    .upgrade((tx) => tx.table("_meta").delete("cursor"));
   const engine = createSyncEngine(db, options);
   notify = engine.notifyLocalChange;
   const store: HighlightStore = createDexieStore(db);

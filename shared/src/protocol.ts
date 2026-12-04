@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { bookSchema, highlightSchema, listSchema } from "./records";
+import { bookSchema, highlightSchema, listSchema, reviewDaySchema, settingSchema } from "./records";
 
 /**
  * Sync protocol. The server is a versioned per-user record log: every write
@@ -7,7 +7,7 @@ import { bookSchema, highlightSchema, listSchema } from "./records";
  * version they saw (their cursor). Conflicts resolve last-write-wins per record,
  * in the order writes reach the server. A null `data` is a deletion.
  */
-export const COLLECTIONS = ["books", "highlights", "lists"] as const;
+export const COLLECTIONS = ["books", "highlights", "lists", "settings", "reviewDays"] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
 const idMatches = (value: { id: number; data: { id: number } | null }) => value.data === null || value.data.id === value.id;
@@ -17,6 +17,8 @@ export const changeSchema = z.union([
   z.object({ collection: z.literal("books"), id: z.int(), data: bookSchema.nullable() }).refine(idMatches, idMismatch),
   z.object({ collection: z.literal("highlights"), id: z.int(), data: highlightSchema.nullable() }).refine(idMatches, idMismatch),
   z.object({ collection: z.literal("lists"), id: z.int(), data: listSchema.nullable() }).refine(idMatches, idMismatch),
+  z.object({ collection: z.literal("settings"), id: z.int(), data: settingSchema.nullable() }).refine(idMatches, idMismatch),
+  z.object({ collection: z.literal("reviewDays"), id: z.int(), data: reviewDaySchema.nullable() }).refine(idMatches, idMismatch),
 ]);
 export type Change = z.infer<typeof changeSchema>;
 

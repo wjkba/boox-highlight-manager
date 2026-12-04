@@ -1,5 +1,6 @@
-import { useSettingsBooks } from "../hooks";
-import { useEffect, useRef, useState } from "react";
+import { useSettings, useSettingsBooks } from "../hooks";
+import { updateSettings } from "../api";
+import { useRef } from "react";
 import Button from "@/components/ui/button";
 import Select from "@/components/ui/select";
 import { metaTextClasses } from "@/components/ui/styles";
@@ -7,26 +8,12 @@ import { metaTextClasses } from "@/components/ui/styles";
 export default function ExcludeSettings() {
   const books = useSettingsBooks();
   const dropdownRef = useRef<HTMLSelectElement>(null);
-  const [excludedBookIds, setExcludedBookIds] = useState<number[]>([]);
-
-  useEffect(() => {
-    try {
-      const localExcludedBooks = localStorage.getItem("excludedBooks");
-      if (localExcludedBooks) {
-        const parsedIds = JSON.parse(localExcludedBooks);
-        setExcludedBookIds(Array.isArray(parsedIds) ? parsedIds : []);
-      }
-    } catch (error) {
-      console.error("Error loading excluded books:", error);
-    }
-  }, []);
+  const excludedBookIds = useSettings()?.excludedBooks ?? [];
 
   const saveExcludedBooks = (bookIds: number[]) => {
-    try {
-      localStorage.setItem("excludedBooks", JSON.stringify(bookIds));
-    } catch (error) {
+    updateSettings({ excludedBooks: bookIds }).catch((error) => {
       console.error("Error saving excluded books:", error);
-    }
+    });
   };
 
   function handleExcludeBook(e: React.FormEvent<HTMLFormElement>) {
@@ -43,9 +30,7 @@ export default function ExcludeSettings() {
       return;
     }
 
-    const newExcludedBooks = [...excludedBookIds, bookId];
-    setExcludedBookIds(newExcludedBooks);
-    saveExcludedBooks(newExcludedBooks);
+    saveExcludedBooks([...excludedBookIds, bookId]);
 
     if (dropdownRef.current) {
       dropdownRef.current.value = "";
@@ -61,9 +46,7 @@ export default function ExcludeSettings() {
   }) {
     function handleIncludeBook(e: React.MouseEvent) {
       e.preventDefault();
-      const newExcludedBooks = excludedBookIds.filter((id) => id !== bookId);
-      setExcludedBookIds(newExcludedBooks);
-      saveExcludedBooks(newExcludedBooks);
+      saveExcludedBooks(excludedBookIds.filter((id) => id !== bookId));
     }
 
     return (

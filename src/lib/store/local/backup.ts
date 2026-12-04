@@ -1,7 +1,7 @@
 import Dexie from "dexie";
 import * as IDBExportImport from "indexeddb-export-import";
-import type { Book, Highlight, List } from "../types";
-import { DATABASE_NAME, DATABASE_SCHEMA, DATABASE_VERSION, type LocalDatabase } from "./schema";
+import type { Book, Highlight, List, ReviewDay, SettingRecord } from "../types";
+import { DATABASE_NAME, LIBRARY_SCHEMA, type LocalDatabase } from "./schema";
 
 async function importFromJson(
   db: IDBDatabase,
@@ -22,6 +22,9 @@ type DatabaseSnapshot = {
   books: Book[];
   highlights: Highlight[];
   lists: List[];
+  /** Optional: backups from before settings sync don't have them. */
+  settings?: SettingRecord[];
+  reviewDays?: ReviewDay[];
 };
 
 let stagingDatabaseSequence = 0;
@@ -73,6 +76,16 @@ function readSnapshot(jsonString: string): DatabaseSnapshot {
       Array.isArray(list.highlightIds) && list.highlightIds.every((id) => Number.isInteger(id)))) {
     throw new Error("The database file contains an invalid list record.");
   }
+  const settings = snapshot.settings as SettingRecord[] | undefined;
+  if (settings !== undefined && !(Array.isArray(settings) &&
+      settings.every((setting) => Number.isInteger(setting?.id) && typeof setting.name === "string"))) {
+    throw new Error("The database file contains invalid settings.");
+  }
+  const reviewDays = snapshot.reviewDays as ReviewDay[] | undefined;
+  if (reviewDays !== undefined && !(Array.isArray(reviewDays) &&
+      reviewDays.every((day) => Number.isInteger(day?.id) && typeof day.date === "string" && typeof day.skipped === "boolean"))) {
+    throw new Error("The database file contains an invalid review day.");
+  }
   return {
     books,
     // Backups from before daily review have no lastReviewed; null means "never reviewed".
@@ -80,6 +93,8 @@ function readSnapshot(jsonString: string): DatabaseSnapshot {
       typeof highlight.lastReviewed === "string" ? highlight : { ...highlight, lastReviewed: null },
     ),
     lists,
+    settings,
+    reviewDays,
   };
 }
 
@@ -90,7 +105,7 @@ function readSnapshot(jsonString: string): DatabaseSnapshot {
 export async function replaceDatabaseFromJson(db: LocalDatabase, jsonString: string): Promise<void> {
   const snapshot = readSnapshot(jsonString);
   const staging = new Dexie(createStagingDatabaseName());
-  staging.version(DATABASE_VERSION).stores(DATABASE_SCHEMA);
+  staging.version(1).stores(LIBRARY_SCHEMA);
 
   try {
     await staging.open();
@@ -110,13 +125,22 @@ export async function replaceDatabaseFromJson(db: LocalDatabase, jsonString: str
       throw new Error("The database file contains a list with a missing highlight.");
     }
 
-    await db.transaction("rw", db.books, db.highlights, db.lists, async () => {
+    await db.transaction("rw", [db.books, db.highlights, db.lists, db.settings, db.reviewDays], async () => {
       await db.books.clear();
       await db.highlights.clear();
       await db.lists.clear();
       await db.books.bulkAdd(staged.books);
       await db.highlights.bulkAdd(staged.highlights);
       await db.lists.bulkAdd(staged.lists);
+      // An older backup without settings keeps the current ones.
+      if (snapshot.settings) {
+        await db.settings.clear();
+        await db.settings.bulkAdd(snapshot.settings);
+      }
+      if (snapshot.reviewDays) {
+        await db.reviewDays.clear();
+        await db.reviewDays.bulkAdd(snapshot.reviewDays);
+      }
     });
   } catch (error) {
     throw error instanceof Error ? error : new Error("Database replacement failed.");
@@ -126,12 +150,17 @@ export async function replaceDatabaseFromJson(db: LocalDatabase, jsonString: str
   }
 }
 
-/** Backup in the same `{ books, highlights, lists }` shape the import reads. */
+/**
+ * Backup in the shape the import reads: `{ books, highlights, lists }`, plus
+ * `settings` and `reviewDays`, which older versions ignore.
+ */
 export async function exportDatabaseJson(db: LocalDatabase): Promise<string> {
-  const snapshot = await db.transaction("r", db.books, db.highlights, db.lists, async () => ({
+  const snapshot = await db.transaction("r", [db.books, db.highlights, db.lists, db.settings, db.reviewDays], async () => ({
     books: await db.books.toArray(),
     highlights: await db.highlights.toArray(),
     lists: await db.lists.toArray(),
+    settings: await db.settings.toArray(),
+    reviewDays: await db.reviewDays.toArray(),
   }));
   return JSON.stringify(snapshot);
 }
