@@ -1,13 +1,18 @@
 import { BiAdjust } from "react-icons/bi";
 import { Link, useLocation } from "react-router-dom";
-import { metaTextClasses } from "@/components/ui/styles";
-import { PRIMARY_NAV, SECONDARY_NAV, isNavItemActive, type NavItem } from "./nav-items";
+import { pressedClasses } from "@/components/ui/styles";
+import {
+  PRIMARY_NAV,
+  SIDEBAR_ACTIONS,
+  SIDEBAR_UTILITIES,
+  isNavItemActive,
+  type NavItem,
+} from "./nav-items";
 import { SyncStatusText } from "./sync-status";
 import { useTheme } from "./use-theme";
 
 const rowClasses = "flex min-h-11 w-full items-center gap-3 p-2";
-const restingRowClasses =
-  "text-neutral-800 can-hover:hover:bg-neutral-100 active:bg-neutral-800 active:text-white dark:text-neutral-100 can-hover:dark:hover:bg-neutral-700 dark:active:bg-neutral-100 dark:active:text-neutral-900";
+const restingRowClasses = `text-neutral-800 can-hover:hover:bg-neutral-100 dark:text-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`;
 
 function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
   const current = isNavItemActive(item, pathname);
@@ -30,30 +35,50 @@ function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-function DarkModeRow() {
-  const { isDark, toggleTheme } = useTheme();
+const utilityClasses = `inline-flex min-h-11 items-center px-2 text-sm font-medium ${pressedClasses}`;
+const restingUtilityClasses =
+  "text-neutral-600 can-hover:hover:text-neutral-900 can-hover:hover:underline dark:text-neutral-300 can-hover:dark:hover:text-neutral-100";
+const currentUtilityClasses =
+  "text-neutral-900 underline decoration-2 underline-offset-4 dark:text-neutral-100";
+
+function UtilityLink({ item, pathname }: { item: NavItem; pathname: string }) {
+  const current = isNavItemActive(item, pathname);
   return (
     <li>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={isDark}
-        onClick={toggleTheme}
-        className={`${rowClasses} group text-left ${restingRowClasses}`}
+      <Link
+        to={item.to}
+        aria-current={current ? "page" : undefined}
+        className={`${utilityClasses} ${current ? currentUtilityClasses : restingUtilityClasses}`}
       >
-        <BiAdjust size={24} aria-hidden="true" />
-        <span className="flex-1">Dark mode</span>
-        <span aria-hidden="true" className={`${metaTextClasses} group-active:text-inherit`}>
-          {isDark ? "On" : "Off"}
-        </span>
-      </button>
+        {item.label}
+      </Link>
     </li>
   );
 }
 
+function DarkModeSwitch() {
+  const { isDark, toggleTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      onClick={toggleTheme}
+      className={`gap-1.5 ${utilityClasses} ${restingUtilityClasses}`}
+    >
+      <BiAdjust size={16} aria-hidden="true" />
+      Dark mode
+      <span aria-hidden="true" className="font-normal">
+        {isDark ? "on" : "off"}
+      </span>
+    </button>
+  );
+}
+
 /**
- * Desktop navigation. Same structure as the mobile tabs + More screen, plus the
- * app name and theme switch that a phone shows elsewhere.
+ * Desktop navigation, in two tiers: the four places people browse plus the
+ * actions they take, then rarely visited pages as quiet text links at the
+ * bottom. The mobile tabs + More screen hold the same destinations.
  */
 export default function SidebarMenu() {
   const { pathname } = useLocation();
@@ -61,7 +86,7 @@ export default function SidebarMenu() {
   return (
     <nav
       aria-label="Main"
-      className="hidden lg:sticky lg:top-0 lg:block lg:max-h-dvh lg:w-full lg:max-w-[276px] lg:shrink-0 lg:self-start lg:overflow-y-auto lg:py-8"
+      className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-full lg:max-w-[276px] lg:shrink-0 lg:flex-col lg:self-start lg:overflow-y-auto lg:py-8"
     >
       <Link
         to="/home"
@@ -75,19 +100,19 @@ export default function SidebarMenu() {
           <SidebarLink key={item.to} item={item} pathname={pathname} />
         ))}
       </ul>
-      {SECONDARY_NAV.map((group, index) => (
-        <section key={group.title} aria-label={group.title} className="mt-6">
-          <h2 className="mb-1 border-b border-neutral-300 px-2 pb-1 text-sm font-semibold text-neutral-600 dark:border-neutral-600 dark:text-neutral-300">
-            {group.title}
-          </h2>
-          <ul>
-            {group.items.map((item) => (
-              <SidebarLink key={item.to} item={item} pathname={pathname} />
-            ))}
-            {index === SECONDARY_NAV.length - 1 && <DarkModeRow />}
-          </ul>
-        </section>
-      ))}
+      <ul className="mt-4 border-t border-neutral-300 pt-4 dark:border-neutral-600">
+        {SIDEBAR_ACTIONS.map((item) => (
+          <SidebarLink key={item.to} item={item} pathname={pathname} />
+        ))}
+      </ul>
+      <div className="mt-auto pt-8">
+        <ul className="flex flex-wrap">
+          {SIDEBAR_UTILITIES.map((item) => (
+            <UtilityLink key={item.to} item={item} pathname={pathname} />
+          ))}
+        </ul>
+        <DarkModeSwitch />
+      </div>
     </nav>
   );
 }
