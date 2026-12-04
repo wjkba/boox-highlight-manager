@@ -1,6 +1,6 @@
 # E-Ink UI Style Guide
 
-A style guide for building web UIs that run on E-Ink e-readers (Onyx Boox, Kindle, Kobo, Tolino). Principles are research-first; a reference implementation exists in this repo but is **not** canonical — its gaps are flagged in §12.
+A style guide for building web UIs that run on E-Ink e-readers (Onyx Boox, Kindle, Kobo, Tolino). Principles are research-first; a reference implementation exists in this repo (§12), but where it disagrees with these principles, the principles win.
 
 ---
 
@@ -110,9 +110,8 @@ background: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 4px);
 - Images: high-contrast, grayscale-friendly, SVG/line art; dither rasters.
 - Semantic DOM + ARIA (`aria-pressed`, `aria-expanded`, `aria-checked`, `aria-live`, `aria-busy`) — it's also what lets Boox/EinkBro accessibility filters operate.
 
-## 12. Reference implementation (this repo) — what to copy, what to fix
+## 12. Reference implementation (this repo) — patterns to copy
 
-**Copy:**
 - Outlined square buttons, identical variants, `active:bg-black active:text-white` inversion (§5).
 - `can-hover:` gating of all hover fills so touch/stylus never gets ghost hover states.
 - 44px (`min-h-11`) universal touch targets + safe-area padding.
@@ -120,14 +119,6 @@ background: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 4px);
 - Inline two-step confirmations, `aria-live` status, native `<details>` disclosures, skeleton loaders with `aria-busy`.
 - Reading typography as the hero: serif (Literata) + fluid clamp line-height + `max-w-prose`, distinct from sans chrome.
 - Pre-paint theme bootstrap + dynamic `meta theme-color`.
-
-**Do not copy (known gaps):**
-- `primary`/`secondary` button variants are byte-identical strings — dead abstraction.
-- Most inputs, card-option triggers, sort pills, and nav buttons **lack `:focus-visible` outlines**.
-- Some "Load more" buttons use ungated `hover:` and ignore the component system.
-- Body has a 0.3s background transition; roadmap itself wants it removed (§7).
-- Only one element has a border-radius (skeleton) — keep it that way; square corners everywhere.
-- Hover styles are duplicated inline across components rather than componentized.
 
 ## 13. Sources
 
