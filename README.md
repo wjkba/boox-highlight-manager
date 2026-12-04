@@ -21,7 +21,7 @@ docker run -d --name highlights -p 8080:8080 -v highlights-data:/data \
 
 Then open http://localhost:8080. To bring your existing library over, export a backup from the browser version and restore it on your server.
 
-Sign-in through your reverse proxy or any OpenID Connect provider, backups and the full configuration are covered in [docs/self-hosting.md](docs/self-hosting.md). The browser-only app above is unchanged and never talks to a server.
+Sign-in through your reverse proxy or an OpenID Connect provider (beta), backups and the full configuration are covered in [docs/self-hosting.md](docs/self-hosting.md). The browser-only app above is unchanged and never talks to a server.
 
 ## Features
 
