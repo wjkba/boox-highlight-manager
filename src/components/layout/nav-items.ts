@@ -41,60 +41,55 @@ export const PRIMARY_NAV: NavItem[] = [
   { to: "/lists", label: "Lists", icon: BiSolidStar, match: ["/starred"] },
 ];
 
-/** Occasional actions. The More screen on mobile, grouped sidebar sections on desktop. */
+const REVIEW: NavItem = {
+  to: "/review",
+  label: "Daily review",
+  icon: BiCalendarCheck,
+  description: "Revisit today’s highlights",
+};
+const ADD: NavItem = {
+  to: "/add",
+  label: "Add highlight",
+  icon: BiPlus,
+  description: "Type in a passage by hand",
+};
+const IMPORT: NavItem = {
+  to: "/import",
+  label: "Import",
+  icon: BiImport,
+  description: "Boox, KOReader or a backup file",
+};
+const EXPORT: NavItem = {
+  to: "/export",
+  label: "Export",
+  icon: BiExport,
+  description: "Save a backup of everything",
+};
+const SETTINGS: NavItem = {
+  to: "/settings",
+  label: "Settings",
+  icon: BiCog,
+  description: "Review delay, cards per review",
+};
+const HELP: NavItem = {
+  to: "/help",
+  label: "Help",
+  icon: BiHelpCircle,
+  description: "Exporting annotations from Boox",
+};
+
+/** Occasional actions, grouped on the mobile More screen. */
 export const SECONDARY_NAV: NavGroup[] = [
-  {
-    title: "Quick actions",
-    items: [
-      {
-        to: "/review",
-        label: "Daily review",
-        icon: BiCalendarCheck,
-        description: "Revisit today’s highlights",
-      },
-      {
-        to: "/add",
-        label: "Add highlight",
-        icon: BiPlus,
-        description: "Type in a passage by hand",
-      },
-    ],
-  },
-  {
-    title: "Your data",
-    items: [
-      {
-        to: "/import",
-        label: "Import",
-        icon: BiImport,
-        description: "Boox, KOReader or a backup file",
-      },
-      {
-        to: "/export",
-        label: "Export",
-        icon: BiExport,
-        description: "Save a backup of everything",
-      },
-    ],
-  },
-  {
-    title: "App",
-    items: [
-      {
-        to: "/settings",
-        label: "Settings",
-        icon: BiCog,
-        description: "Review delay, cards per review",
-      },
-      {
-        to: "/help",
-        label: "Help",
-        icon: BiHelpCircle,
-        description: "Exporting annotations from Boox",
-      },
-    ],
-  },
+  { title: "Quick actions", items: [REVIEW, ADD] },
+  { title: "Your data", items: [IMPORT, EXPORT] },
+  { title: "App", items: [SETTINGS, HELP] },
 ];
+
+/** Desktop sidebar, under the primary links: things you do, not places you browse. */
+export const SIDEBAR_ACTIONS: NavItem[] = [REVIEW, ADD, IMPORT];
+
+/** Desktop sidebar footer: rarely visited, so plain text links at the bottom. */
+export const SIDEBAR_UTILITIES: NavItem[] = [EXPORT, SETTINGS, HELP];
 
 export const MORE_NAV: NavItem = {
   to: "/more",
