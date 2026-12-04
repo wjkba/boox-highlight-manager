@@ -6,13 +6,13 @@ import { Highlight } from "@/lib/store";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import EmptyState from "@/components/ui/empty-state";
-import { cardClasses, errorTextClasses, metaTextClasses } from "@/components/ui/styles";
+import { errorTextClasses, metaTextClasses } from "@/components/ui/styles";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import type { ElementType } from "react";
 import { BiSolidFlame } from "react-icons/bi";
 
-/** Full-screen review: no tab bar, just a way back home. */
+/** Full-screen review: no tab bar, just a way back home, in one centred reading column. */
 function ReviewShell({
   children,
   busy = false,
@@ -25,13 +25,13 @@ function ReviewShell({
   return (
     <div
       aria-busy={busy || undefined}
-      className={`grid place-items-center dark:bg-neutral-800 dark:text-white ${
+      className={`flex min-h-svh justify-center dark:bg-neutral-800 dark:text-white ${
         padForButtons ? "pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0" : ""
       }`}
     >
-      <div className="w-full max-w-[600px] px-4 lg:max-w-[1200px]">
+      <div className="w-full max-w-[632px] px-4">
         <FocusHeader />
-        <main className="min-h-dvh lg:pt-8">{children}</main>
+        <main className="lg:pt-8">{children}</main>
       </div>
     </div>
   );
@@ -181,8 +181,8 @@ export default function DailyReviewPage({
     return (
       <ReviewShell busy>
         <Page title="Daily review" width="narrow">
-          <div className={`${cardClasses} p-6`}>
-            <output aria-live="polite" className="font-literata text-lg">
+          <div className="pt-2">
+            <output aria-live="polite" className="font-literata text-xl lg:text-2xl">
               Loading today’s highlights…
             </output>
             <div className="mt-6 grid gap-3" aria-hidden="true">

@@ -5,11 +5,11 @@ import BookOptions from "./book-options";
 import Button from "@/components/ui/button";
 import {
   activeCardClasses,
-  cardClasses,
   fieldClasses,
   labelClasses,
   metaTextClasses,
-  pressableCardClasses,
+  rowActionClasses,
+  ruledRowLinkClasses,
 } from "@/components/ui/styles";
 
 interface BookCardProps {
@@ -41,11 +41,10 @@ export default function BookCard({
   async function handleEditConfirm(event: React.FormEvent) {
     event.preventDefault();
     if (newBookTitle.length > 0 && newBookAuthor.length > 0) {
-      const result = await updateBook(bookId, {
+      await updateBook(bookId, {
         bookTitle: newBookTitle,
         bookAuthor: newBookAuthor,
       });
-      console.log(result);
     }
     setIsEditing(false);
     setActiveOption(null);
@@ -67,7 +66,7 @@ export default function BookCard({
 
   if (isEditing) {
     return (
-      <div className={activeCardClasses}>
+      <div className={`${activeCardClasses} my-3`}>
         <form onSubmit={handleEditConfirm} className="grid gap-4 p-4">
           <div>
             <label htmlFor={`bookTitle-${bookId}`} className={labelClasses}>
@@ -102,7 +101,7 @@ export default function BookCard({
 
   if (isDeleting) {
     return (
-      <div className={`${activeCardClasses} p-4`}>
+      <div className={`${activeCardClasses} my-3 p-4`}>
         <p className="mb-4">
           Delete “{bookTitle}” by {bookAuthor} and all of its highlights?
         </p>
@@ -115,15 +114,12 @@ export default function BookCard({
   }
 
   return (
-    <div className={`flex items-start ${cardClasses}`}>
-      <Link
-        className={`min-h-14 flex-1 p-4 ${pressableCardClasses}`}
-        to={`/books/${bookId}`}
-      >
-        <p className="text-lg">{bookTitle}</p>
-        <p className={metaTextClasses}>{bookAuthor}</p>
+    <div className="relative">
+      <Link className={`${ruledRowLinkClasses} py-4 pr-14`} to={`/books/${bookId}`}>
+        <p className="break-words text-lg">{bookTitle}</p>
+        <p className={`${metaTextClasses} group-active:text-inherit`}>{bookAuthor}</p>
       </Link>
-      <div className="p-1.5">
+      <div className={`${rowActionClasses} top-2`}>
         <BookOptions
           setIsEditing={setIsEditing}
           setIsDeleting={setIsDeleting}

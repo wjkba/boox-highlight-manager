@@ -85,7 +85,7 @@ export default function BookPage({
             setSortOrder={setSortOrder}
           />
         </div>
-        <HighlightsListComponent highlights={filteredHighlights} />
+        <HighlightsListComponent highlights={filteredHighlights} hideBook />
         {limit <= displayedHighlights.length && (
           <Button text="Load more" onClick={handleLoadMore} className="mt-6 w-full" />
         )}

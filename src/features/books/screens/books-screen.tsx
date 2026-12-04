@@ -5,6 +5,7 @@ import BookCard from "../components/book-card";
 import Page from "@/components/ui/page";
 import EmptyState from "@/components/ui/empty-state";
 import Button from "@/components/ui/button";
+import { ruledListClasses } from "@/components/ui/styles";
 
 export default function BooksPage() {
   const [activeOption, setActiveOption] = useState<number | null>(null);
@@ -16,14 +17,15 @@ export default function BooksPage() {
       return (
         <>
           {books.map((book) => (
-            <BookCard
-              activeOption={activeOption}
-              setActiveOption={setActiveOption}
-              key={book.id}
-              bookId={book.id}
-              bookTitle={book.bookTitle}
-              bookAuthor={book.bookAuthor}
-            />
+            <li key={book.id}>
+              <BookCard
+                activeOption={activeOption}
+                setActiveOption={setActiveOption}
+                bookId={book.id}
+                bookTitle={book.bookTitle}
+                bookAuthor={book.bookAuthor}
+              />
+            </li>
           ))}
         </>
       );
@@ -43,7 +45,7 @@ export default function BooksPage() {
   }
   return (
     <Page title="Books">
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{showBooks()}</div>
+      <ul className={ruledListClasses}>{showBooks()}</ul>
     </Page>
   );
 }
