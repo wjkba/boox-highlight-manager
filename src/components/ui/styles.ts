@@ -32,6 +32,47 @@ export const sectionTitleClasses = "text-lg font-medium";
 /** Secondary text: authors, descriptions, helper copy. */
 export const metaTextClasses = "text-sm text-neutral-600 dark:text-neutral-300";
 
+/**
+ * Collections (highlights, books, lists) are columns of entries separated by
+ * rules and whitespace, not boxes (style guide §4). Boxes are kept for state and
+ * action: a panel with a button, a warning, an empty state, an edit form.
+ */
+export const ruledListClasses = "divide-y divide-neutral-600 dark:divide-neutral-400";
+
+/** The same rule as a single edge, for a ruled list that ends right before an action. */
+export const ruleBottomClasses = "border-b border-neutral-600 dark:border-neutral-400";
+
+/**
+ * A whole ruled entry that is a link. It fills the row from rule to rule, and
+ * bleeds 12px past the text on both sides so the hover fill and pressed
+ * inversion frame the text instead of touching it.
+ */
+export const ruledRowLinkClasses = `group -mx-3 block px-3 ${pressableCardClasses}`;
+
+/**
+ * The ⋮ button of a ruled row, laid over the row's link in its top-right corner.
+ * The row needs `relative`, and its link `pr-14` so text never runs under it.
+ */
+export const rowActionClasses = "absolute -right-3";
+
+/** A quote in a list. */
+export const quoteClasses =
+  "max-w-prose text-pretty break-words font-literata leading-[clamp(1.4em,_1.5em+0.5vw,_1.65em)] lg:text-lg";
+
+/**
+ * A quote that is the whole screen: a single highlight, daily review. Short quotes
+ * get a larger size; long passages stay at a book-like size so they don't turn
+ * into a wall. The optical size is pinned to text so large sizes keep sturdy
+ * strokes and even spacing (Literata's display cut is thin, which e-ink dithers).
+ */
+export function readingQuoteClasses(text: string) {
+  const size =
+    text.length <= 140
+      ? "text-xl leading-[1.55] lg:text-[1.625rem] lg:leading-[1.5]"
+      : "text-lg leading-[1.7] lg:text-xl lg:leading-[1.7]";
+  return `max-w-prose text-pretty break-words font-literata [font-variation-settings:'opsz'_14] ${size}`;
+}
+
 /** Resting card border. Editing/confirming cards use `activeCardClasses`. */
 export const cardClasses = "border border-stone-400 dark:border-stone-500";
 export const activeCardClasses = "border border-neutral-900 dark:border-neutral-100";
@@ -45,4 +86,4 @@ export const menuClasses =
 export const menuItemClasses = `flex min-h-11 w-full items-center gap-2 px-2 text-left text-sm can-hover:hover:bg-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`;
 
 /** Square icon-only button (card options, star). */
-export const iconButtonClasses = `grid size-11 shrink-0 place-items-center text-neutral-700 dark:text-neutral-300 ${pressedClasses}`;
+export const iconButtonClasses = `grid size-11 shrink-0 place-items-center text-neutral-700 can-hover:hover:bg-neutral-200 dark:text-neutral-300 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`;
