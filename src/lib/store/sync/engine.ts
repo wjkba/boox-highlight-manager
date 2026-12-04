@@ -59,6 +59,7 @@ export function createSyncEngine(db: SyncDatabase, options: SyncEngineOptions = 
   const cleanups: (() => void)[] = [];
 
   const setStatus = (patch: Partial<SyncStatus>) => useSyncStatus.setState(patch);
+  const syncedTables = () => COLLECTIONS.map((collection) => db.table(collection));
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
     let response: Response;
@@ -94,9 +95,10 @@ export function createSyncEngine(db: SyncDatabase, options: SyncEngineOptions = 
   }
 
   async function clearLocalData() {
-    await db.transaction("rw", [db.books, db.highlights, db.lists, db._pending, db._meta], async (tx) => {
+    const tables = [...syncedTables(), db._pending, db._meta];
+    await db.transaction("rw", tables, async (tx) => {
       disableChangeTracking(tx.idbtrans);
-      await Promise.all([db.books, db.highlights, db.lists, db._pending, db._meta].map((table) => table.clear()));
+      await Promise.all(tables.map((table) => table.clear()));
     });
   }
 
@@ -110,7 +112,7 @@ export function createSyncEngine(db: SyncDatabase, options: SyncEngineOptions = 
 
   /** Current local state of each pending record; a missing record is a deletion. */
   async function readPending(): Promise<{ pending: PendingChange[]; changes: Change[] }> {
-    return db.transaction("r", [db._pending, db.books, db.highlights, db.lists], async () => {
+    return db.transaction("r", [db._pending, ...syncedTables()], async () => {
       const queued = await db._pending.toArray();
       // Both arrays share one order, so upload batches line up with their queue entries.
       const pending: PendingChange[] = [];
@@ -128,8 +130,7 @@ export function createSyncEngine(db: SyncDatabase, options: SyncEngineOptions = 
   }
 
   async function applyResponse(response: SyncResponse, pushed: PendingChange[]) {
-    const tables = [db.books, db.highlights, db.lists, db._pending, db._meta];
-    await db.transaction("rw", tables, async (tx) => {
+    await db.transaction("rw", [...syncedTables(), db._pending, db._meta], async (tx) => {
       disableChangeTracking(tx.idbtrans);
 
       // Acknowledge pushed records, unless they were edited again while the request was out.

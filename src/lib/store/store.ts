@@ -1,4 +1,4 @@
-import type { Book, Highlight, List, NewHighlight } from "./types";
+import type { Book, Highlight, List, NewHighlight, ReviewDay, Settings } from "./types";
 
 export type HighlightSortField = "date" | "dateAdded" | "alphabet";
 export type SortOrder = "asc" | "desc";
@@ -41,8 +41,11 @@ export interface HighlightStore {
   updateHighlight(highlightId: number, changes: Partial<Omit<Highlight, "id">>): Promise<void>;
   /** Deletes the highlights and removes them from every list. */
   deleteHighlights(highlightIds: number[]): Promise<void>;
-  /** Marks `reviewedIds` as reviewed on `reviewedDate` and deletes `deletedIds`, atomically. */
-  completeDailyReview(reviewedIds: number[], reviewedDate: string, deletedIds: number[]): Promise<void>;
+  /**
+   * Marks `reviewedIds` as reviewed on `reviewedDate`, deletes `deletedIds` and
+   * records `day` (YYYY-MM-DD) as a review day, atomically.
+   */
+  completeDailyReview(reviewedIds: number[], reviewedDate: string, deletedIds: number[], day: string): Promise<void>;
   /**
    * Adds highlights to the book matching title and author (created if needed),
    * skipping quotes that already exist. Returns true when any were skipped.
@@ -56,6 +59,13 @@ export interface HighlightStore {
   addList(list: Omit<List, "id">): Promise<number>;
   updateList(listId: number, changes: Partial<Omit<List, "id">>): Promise<void>;
   deleteList(listId: number): Promise<void>;
+
+  /** Daily review settings, with defaults for anything not set. */
+  getSettings(): Promise<Settings>;
+  updateSettings(changes: Partial<Settings>): Promise<void>;
+  getReviewDays(): Promise<ReviewDay[]>;
+  /** Marks `day` (YYYY-MM-DD) as reviewed or skipped, or clears it with null. */
+  setReviewDay(day: string, state: "done" | "skipped" | null): Promise<void>;
 
   /** Full backup in the app's JSON backup format. */
   exportJson(): Promise<string>;

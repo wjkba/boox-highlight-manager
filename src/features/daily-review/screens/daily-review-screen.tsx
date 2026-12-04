@@ -1,11 +1,6 @@
 import FocusHeader from "@/components/layout/focus-header";
-import { completeDailyReview, setHighlightStarred } from "../api";
-import { useReviewBook } from "../hooks";
-import {
-  getDailyReviewQuotes,
-  isDailyReviewCompleted,
-  updateStreak,
-} from "../api";
+import { completeDailyReview, getDailyReviewQuotes, setHighlightStarred } from "../api";
+import { useReviewBook, useReviewStatus } from "../hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Highlight } from "@/lib/store";
 import Button from "@/components/ui/button";
@@ -56,7 +51,6 @@ export default function DailyReviewPage({
     null,
   );
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [reviewIsCompleted, setReviewIsCompleted] = useState<boolean>(false);
   const [toDeleteIds, setToDeleteIds] = useState<number[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -65,7 +59,8 @@ export default function DailyReviewPage({
   const [isFinishing, setIsFinishing] = useState(false);
   const [isStarUpdating, setIsStarUpdating] = useState(false);
   const starMutationInFlight = useRef(false);
-  const [streakCount, setStreakCount] = useState(0);
+  const reviewStatus = useReviewStatus();
+  const reviewIsCompleted = reviewStatus?.completedToday ?? false;
   const navigate = useNavigate();
   const activeBook = useReviewBook(activeHighlight?.bookId);
 
@@ -80,7 +75,6 @@ export default function DailyReviewPage({
 
     try {
       const daily = await getDailyReviewQuotes();
-      setReviewIsCompleted(isDailyReviewCompleted());
       setDailyHighlights(daily);
       setActiveHighlight(daily[0] ?? null);
       setCurrentIndex(0);
@@ -105,13 +99,8 @@ export default function DailyReviewPage({
         setIsFinishing(true);
         setActionError(null);
         try {
+          // Recording today's review switches this screen to "Done for today".
           await updateReviewedQuotes();
-          const now = new Date();
-          updateStreak();
-          localStorage.setItem("lastDailyReview", now.toISOString());
-          localStorage.setItem("isReviewCompleted", "true");
-          setStreakCount(Number(localStorage.getItem("streakCount") ?? 0));
-          setReviewIsCompleted(true);
         } catch (error) {
           console.error("Failed to finish daily review:", error);
           setActionError(
@@ -181,16 +170,14 @@ export default function DailyReviewPage({
   }
 
   async function updateReviewedQuotes() {
-    const newReviewedDate = new Date().toISOString();
     if (!dailyHighlights) throw new Error("No daily highlights loaded");
     await completeDailyReview(
       dailyHighlights.map(({ id }) => id),
-      newReviewedDate,
       toDeleteIds,
     );
   }
 
-  if (isLoading) {
+  if (isLoading || reviewStatus === undefined) {
     return (
       <ReviewShell busy>
         <Page title="Daily review" width="narrow">
@@ -255,8 +242,7 @@ export default function DailyReviewPage({
   }
 
   if (reviewIsCompleted) {
-    const streak =
-      streakCount || Number(localStorage.getItem("streakCount") ?? 0);
+    const { streak } = reviewStatus;
     return (
       <ReviewShell>
         <Page title="Daily review" width="narrow">

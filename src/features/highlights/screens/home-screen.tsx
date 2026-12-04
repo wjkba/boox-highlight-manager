@@ -9,30 +9,24 @@ import {
   sectionDividerClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
-import { useEffect, useState } from "react";
 import type { ElementType } from "react";
 import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
 
 export default function Home({
   ImportDatabaseComponent,
   UploadBooxComponent,
-  getCurrentStreak,
-  isDailyReviewCompleted,
+  reviewStatus,
 }: {
   ImportDatabaseComponent: ElementType;
   UploadBooxComponent: ElementType;
-  getCurrentStreak: () => number;
-  isDailyReviewCompleted: () => boolean;
+  /** Undefined while loading. */
+  reviewStatus: { completedToday: boolean; streak: number } | undefined;
 }) {
   const navigate = useNavigate();
   const highlights = useRecentHighlights();
-  const [isReviewCompleted, setIsReviewCompleted] = useState(true);
-  const [streakCount, setStreakCount] = useState(0);
-
-  useEffect(() => {
-    setIsReviewCompleted(isDailyReviewCompleted());
-    setStreakCount(getCurrentStreak());
-  }, [getCurrentStreak, isDailyReviewCompleted]);
+  // Treated as done while loading, so the review prompt doesn't flash.
+  const isReviewCompleted = reviewStatus?.completedToday ?? true;
+  const streakCount = reviewStatus?.streak ?? 0;
 
   // Avoid flashing the welcome screen while the database is still loading.
   if (highlights === undefined) return null;

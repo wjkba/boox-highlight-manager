@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "dev:server": "VITE_BACKEND=server vite",
     "server": "pnpm --filter @boox-highlights/server dev",
-    "test": "pnpm --filter @boox-highlights/server test"
+    "test": "bun test src && pnpm --filter @boox-highlights/server test"
   },
   "dependencies": {
     "@boox-highlights/shared": "workspace:*",
