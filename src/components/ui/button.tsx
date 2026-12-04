@@ -15,13 +15,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** Single outlined style shared by primary/secondary (they were byte-identical). */
 const outlinedClasses =
-  "border-neutral-900 bg-transparent text-neutral-900 can-hover:hover:bg-neutral-100 can-hover:hover:text-neutral-900 active:bg-neutral-900 active:text-white dark:border-neutral-100 dark:bg-transparent dark:text-neutral-100 can-hover:dark:hover:bg-neutral-800 can-hover:dark:hover:text-neutral-100 dark:active:bg-neutral-900 dark:active:text-white";
+  "border-neutral-900 bg-transparent text-neutral-900 can-hover:hover:bg-neutral-100 can-hover:hover:text-neutral-900 active:bg-neutral-900 active:text-white dark:border-neutral-100 dark:bg-transparent dark:text-neutral-100 can-hover:dark:hover:bg-neutral-800 can-hover:dark:hover:text-neutral-100 dark:active:bg-neutral-900 dark:active:text-white can-hover:active:bg-neutral-900 can-hover:active:text-white can-hover:dark:active:bg-neutral-900 can-hover:dark:active:text-white";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: outlinedClasses,
   secondary: outlinedClasses,
   ghost:
-    "border-transparent bg-transparent text-neutral-700 can-hover:hover:border-stone-300 can-hover:hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-300 can-hover:dark:hover:border-stone-600 can-hover:dark:hover:bg-neutral-800 dark:active:bg-neutral-700",
+    "border-transparent bg-transparent text-neutral-700 can-hover:hover:border-stone-300 can-hover:hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-300 can-hover:dark:hover:border-stone-600 can-hover:dark:hover:bg-neutral-800 dark:active:bg-neutral-700 can-hover:active:bg-neutral-200 can-hover:dark:active:bg-neutral-700",
 };
 
 const baseClasses =

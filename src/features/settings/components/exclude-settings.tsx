@@ -3,7 +3,7 @@ import { updateSettings } from "../api";
 import { useRef } from "react";
 import Button from "@/components/ui/button";
 import Select from "@/components/ui/select";
-import { metaTextClasses } from "@/components/ui/styles";
+import { metaTextClasses, pressedClasses } from "@/components/ui/styles";
 
 export default function ExcludeSettings() {
   const books = useSettingsBooks();
@@ -52,7 +52,7 @@ export default function ExcludeSettings() {
     return (
       <button
         type="button"
-        className="flex min-h-11 items-center gap-2 border border-neutral-900 px-3 text-sm can-hover:hover:bg-neutral-100 active:bg-neutral-900 active:text-white dark:border-neutral-100 can-hover:dark:hover:bg-neutral-700 dark:active:bg-neutral-100 dark:active:text-neutral-900"
+        className={`flex min-h-11 items-center gap-2 border border-neutral-900 px-3 text-sm can-hover:hover:bg-neutral-100 dark:border-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`}
         onClick={handleIncludeBook}
         aria-label={`Remove ${bookTitle} from excluded books`}
       >

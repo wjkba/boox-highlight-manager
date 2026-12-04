@@ -22,9 +22,9 @@ const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
       onClick={() => onCheckedChange(!checked)}
       className={[
         "relative inline-flex min-h-11 items-center gap-2 border border-neutral-900 bg-transparent px-2",
-        "can-hover:hover:bg-neutral-100 active:bg-neutral-200",
+        "can-hover:hover:bg-neutral-100 active:bg-neutral-200 can-hover:active:bg-neutral-200",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
-        "dark:border-neutral-100 dark:bg-transparent can-hover:dark:hover:bg-neutral-800 dark:active:bg-neutral-700",
+        "dark:border-neutral-100 dark:bg-transparent can-hover:dark:hover:bg-neutral-800 dark:active:bg-neutral-700 can-hover:dark:active:bg-neutral-700",
         "dark:focus-visible:outline-neutral-100",
         className,
       ]
