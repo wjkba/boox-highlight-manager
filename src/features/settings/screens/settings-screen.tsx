@@ -4,19 +4,22 @@ import Switch from "@/components/ui/switch";
 import ExcludeSettings from "../components/exclude-settings";
 import Page from "@/components/ui/page";
 import { AccountSettings } from "@/components/layout/sync-status";
+import { DEFAULT_SETTINGS, SETTING_LIMITS, type Settings } from "@/lib/store";
+import { setTodayReviewSkipped, updateSettings } from "../api";
+import { useSettings, useTodayReview } from "../hooks";
 import {
   errorTextClasses,
   metaTextClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
 
-const MIN_REVIEW_DELAY = 0;
-const MAX_REVIEW_DELAY = 365;
-const DEFAULT_REVIEW_DELAY = 14;
+const MIN_REVIEW_DELAY = SETTING_LIMITS.reviewDelay.min;
+const MAX_REVIEW_DELAY = SETTING_LIMITS.reviewDelay.max;
+const DEFAULT_REVIEW_DELAY = DEFAULT_SETTINGS.reviewDelay;
 
-const MIN_CARDS_PER_REVIEW = 1;
-const MAX_CARDS_PER_REVIEW = 100;
-const DEFAULT_CARDS_PER_REVIEW = 5;
+const MIN_CARDS_PER_REVIEW = SETTING_LIMITS.cardsPerReview.min;
+const MAX_CARDS_PER_REVIEW = SETTING_LIMITS.cardsPerReview.max;
+const DEFAULT_CARDS_PER_REVIEW = DEFAULT_SETTINGS.cardsPerReview;
 
 type SaveStatus = "idle" | "pending" | "visible";
 
@@ -31,53 +34,29 @@ export default function SettingsPage() {
   const [cardsPerReview, setCardsPerReview] = useState<number | "">(
     DEFAULT_CARDS_PER_REVIEW,
   );
-  const [isReviewCompleted, setIsReviewCompleted] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const saveTimerRef = useRef<number | null>(null);
+  const settings = useSettings();
+  const isReviewCompleted = Boolean(useTodayReview());
 
+  // Show stored values once loaded, and when another device changes them.
+  // The inputs keep their own state so a field can be empty while typing.
+  const storedReviewDelay = settings?.reviewDelay;
+  const storedCardsPerReview = settings?.cardsPerReview;
   useEffect(() => {
-    try {
-      const storedReviewDelay = localStorage.getItem("reviewDelay");
-      const storedCardsPerReview = localStorage.getItem("cardsPerReview");
-      const storedIsReviewCompleted = localStorage.getItem("isReviewCompleted");
+    if (storedReviewDelay !== undefined) setReviewDelay(storedReviewDelay);
+  }, [storedReviewDelay]);
+  useEffect(() => {
+    if (storedCardsPerReview !== undefined) setCardsPerReview(storedCardsPerReview);
+  }, [storedCardsPerReview]);
 
-      if (storedReviewDelay) {
-        const parsed = Number(storedReviewDelay);
-        setReviewDelay(
-          Number.isNaN(parsed)
-            ? DEFAULT_REVIEW_DELAY
-            : clamp(parsed, MIN_REVIEW_DELAY, MAX_REVIEW_DELAY),
-        );
-      }
-
-      if (storedCardsPerReview) {
-        const parsed = Number(storedCardsPerReview);
-        setCardsPerReview(
-          Number.isNaN(parsed)
-            ? DEFAULT_CARDS_PER_REVIEW
-            : clamp(parsed, MIN_CARDS_PER_REVIEW, MAX_CARDS_PER_REVIEW),
-        );
-      }
-
-      if (storedIsReviewCompleted === "true") {
-        setIsReviewCompleted(true);
-      } else {
-        localStorage.setItem("isReviewCompleted", "false");
-        setIsReviewCompleted(false);
-      }
-
-      setError(null);
-    } catch {
-      setError("Settings couldn't be loaded");
-    }
-
-    return () => {
-      if (saveTimerRef.current) {
-        window.clearTimeout(saveTimerRef.current);
-      }
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+    },
+    [],
+  );
 
   const clearSaveTimer = () => {
     if (saveTimerRef.current) {
@@ -98,30 +77,16 @@ export default function SettingsPage() {
     }, 500);
   };
 
-  const persistSettings = (updates: {
-    reviewDelay?: number;
-    cardsPerReview?: number;
-    isReviewCompleted?: boolean;
-  }) => {
-    try {
-      if (updates.reviewDelay !== undefined) {
-        localStorage.setItem("reviewDelay", String(updates.reviewDelay));
-      }
-      if (updates.cardsPerReview !== undefined) {
-        localStorage.setItem("cardsPerReview", String(updates.cardsPerReview));
-      }
-      if (updates.isReviewCompleted !== undefined) {
-        localStorage.setItem(
-          "isReviewCompleted",
-          String(updates.isReviewCompleted),
-        );
-      }
-      setError(null);
-      showSavedAfterQuietPeriod();
-    } catch {
-      setError("Couldn't save settings");
-    }
-  };
+  const reportSave = (save: Promise<void>) =>
+    save.then(
+      () => {
+        setError(null);
+        showSavedAfterQuietPeriod();
+      },
+      () => setError("Couldn't save settings"),
+    );
+
+  const persistSettings = (updates: Partial<Settings>) => reportSave(updateSettings(updates));
 
   const updateNumberSetting = (
     value: string | number | "",
@@ -144,10 +109,7 @@ export default function SettingsPage() {
     persist(clamped);
   };
 
-  const handleReviewStatusChange = (checked: boolean) => {
-    setIsReviewCompleted(checked);
-    persistSettings({ isReviewCompleted: checked });
-  };
+  const handleReviewStatusChange = (checked: boolean) => reportSave(setTodayReviewSkipped(checked));
 
   const adjustReviewDelay = (delta: number) => {
     const current = reviewDelay === "" ? DEFAULT_REVIEW_DELAY : reviewDelay;

@@ -28,6 +28,20 @@ export const listSchema = z.looseObject({
   highlightIds: z.array(id),
 });
 
+/** One app setting per record, so settings changed on different devices don't overwrite each other. */
+export const settingSchema = z.looseObject({
+  id,
+  name: z.string(),
+  value: z.unknown(),
+});
+
+/** A day with a finished or skipped daily review. The id is the date as YYYYMMDD, so every device writes the same record. */
+export const reviewDaySchema = z.looseObject({
+  id,
+  date: z.string(),
+  skipped: z.boolean(),
+});
+
 export type Book = z.infer<typeof bookSchema>;
 export type Highlight = z.infer<typeof highlightSchema>;
 export type List = z.infer<typeof listSchema>;

@@ -145,10 +145,11 @@ docker compose pull && docker compose up -d
 - The server is a per-user versioned record log in SQLite. One `POST /api/sync` uploads the outbox and returns everything changed since the device's last version.
 - Conflicts resolve per record: the last write to reach the server wins. An edit made while an upload is in flight is kept and sent next.
 - Record ids are generated on the device (random 53-bit integers), so devices can create records offline without colliding.
+- Settings sync too. Each setting is its own record (review delay, cards per review, excluded books), so changing different settings on two offline devices keeps both changes. Daily review days are one record per calendar day, so the streak is the same on every device.
+- Versions before 0.10 kept settings and the streak in the browser's local storage. On first start after the upgrade, each device moves them into the synced library: if the settings differed between devices, the last device to start wins, and the review days of all devices add up.
 - The server pushes a short "new version" event over SSE, which tells other open devices to sync.
 - Each server start begins a new sync epoch, and devices download the whole library again on their next sync. This makes restoring a database backup safe: restart the server with the restored file and every device starts over from it, keeping changes it hadn't uploaded yet.
 
 ## Limitations
 
-- **Per-device settings.** Daily review settings, excluded books and your review streak stay on each device and aren't synced yet.
 - **Concurrent list edits.** If two devices edit the same list while offline, the one that syncs last wins for that whole list.

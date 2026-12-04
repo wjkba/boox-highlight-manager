@@ -26,7 +26,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm --filter @boox-highlights/server typecheck
-      - run: pnpm --filter @boox-highlights/server test
+      - run: pnpm test
 
   image:
     needs: check
@@ -53,7 +53,8 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
+            # A bare major tag would promise compatibility that 0.x releases don't keep.
+            type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
             type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
             type=edge,branch=main
             type=sha
