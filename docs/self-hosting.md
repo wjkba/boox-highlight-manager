@@ -84,6 +84,9 @@ environment:
 
 ### OpenID Connect (`AUTH_MODE=oidc`)
 
+> [!NOTE]
+> OIDC sign-in is in beta. Automated tests cover it against a test provider, but nobody has run it against a real identity provider yet. If it works with yours, or doesn't, please [open an issue](https://github.com/wjkba/boox-highlight-manager/issues).
+
 Sign in with any OpenID Connect provider, such as Pocket ID, Authentik, Authelia, Keycloak, Zitadel or Google. Register a client with the redirect URI `<PUBLIC_URL>/auth/callback`, then:
 
 ```yaml
