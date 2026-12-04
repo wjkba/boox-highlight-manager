@@ -4,9 +4,14 @@
  * inversion for pressed states, one grey for meta text.
  */
 
-/** Pressed state: full inversion, readable in grayscale and fast-refresh modes. */
+/**
+ * Pressed state: full inversion, readable in grayscale and fast-refresh modes.
+ * Repeated under `can-hover:` because that variant is a media query emitted after
+ * plain `active:`, so a `can-hover:hover:` fill or text colour would otherwise
+ * win while a mouse button is held and leave half the inversion (white on grey).
+ */
 export const pressedClasses =
-  "active:bg-neutral-900 active:text-white dark:active:bg-neutral-100 dark:active:text-neutral-900";
+  "active:bg-neutral-900 active:text-white dark:active:bg-neutral-100 dark:active:text-neutral-900 can-hover:active:bg-neutral-900 can-hover:active:text-white can-hover:dark:active:bg-neutral-100 can-hover:dark:active:text-neutral-900";
 
 /** A whole card that is a link (book, list, quote preview). */
 export const pressableCardClasses = `can-hover:hover:bg-stone-100 can-hover:dark:hover:bg-neutral-900 ${pressedClasses}`;
