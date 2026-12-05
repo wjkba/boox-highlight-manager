@@ -42,7 +42,7 @@ export function SignedOutBanner() {
   const { state, loginPath } = useSyncStatus();
   if (state !== "signed-out") return null;
   return (
-    <div role="alert" className="mb-6 flex flex-wrap items-center gap-3 border border-neutral-900 p-4 dark:border-neutral-100">
+    <div role="alert" className="mb-6 flex flex-wrap items-center gap-3 rounded border border-neutral-900 p-4 dark:border-neutral-100">
       <p className="min-w-0 flex-1">
         {loginPath
           ? "You're signed out. Changes stay on this device until you sign in again."
