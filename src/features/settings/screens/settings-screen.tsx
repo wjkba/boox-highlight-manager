@@ -137,7 +137,7 @@ export default function SettingsPage() {
   };
 
   const inputClasses =
-    "min-h-11 w-24 px-3 py-2 text-lg border border-neutral-900 bg-white text-neutral-900 " +
+    "min-h-11 w-24 rounded-sm px-3 py-2 text-lg border border-neutral-900 bg-white text-neutral-900 " +
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 " +
     "dark:border-neutral-100 dark:bg-neutral-900 dark:text-neutral-100 dark:focus-visible:outline-neutral-100 " +
     "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none";
