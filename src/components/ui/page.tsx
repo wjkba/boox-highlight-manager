@@ -8,6 +8,8 @@ const widthClasses = {
   narrow: "lg:max-w-[600px]",
   /** Collections: highlights, books, lists. */
   wide: "lg:max-w-[892px]",
+  /** Full-screen reading (daily review): a wider column than narrow, for a large quote. */
+  reading: "max-w-[800px]",
 };
 
 type PageProps = {

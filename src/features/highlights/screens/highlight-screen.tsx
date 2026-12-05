@@ -19,6 +19,7 @@ export default function HighlightPage() {
           text={highlight.quote}
           bookId={highlight.bookId}
           book={book}
+          size="reading"
         />
       )}
       {highlight === null && (
