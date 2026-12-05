@@ -8,15 +8,14 @@ import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import {
   activeCardClasses,
+  cardClasses,
   fieldClasses,
-  ruleBottomClasses,
-  ruledListClasses,
-  rowActionClasses,
-  ruledRowLinkClasses,
+  pressableCardClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
 
-const rowLinkClasses = `${ruledRowLinkClasses} flex items-center gap-2 py-4 pr-14 text-lg`;
+const rowLinkClasses =
+  `flex min-h-14 flex-1 items-center gap-2 p-4 text-lg ${pressableCardClasses}`;
 
 interface ListProps {
   listId: number;
@@ -39,7 +38,8 @@ export default function ListsPage() {
     async function handleEditConfirm(event: React.FormEvent) {
       event.preventDefault();
       if (newName.length > 0) {
-        await updateList(listId, { name: newName });
+        const result = await updateList(listId, { name: newName });
+        console.log(result);
       }
     }
 
@@ -51,13 +51,14 @@ export default function ListsPage() {
 
     async function handleDeleteConfirm(event: React.FormEvent) {
       event.preventDefault();
-      await deleteList(listId);
+      const result = await deleteList(listId);
+      console.log(result);
       handleCancel();
     }
 
     if (isDeleting) {
       return (
-        <div className={`${activeCardClasses} my-3 p-4`}>
+        <div className={`${activeCardClasses} p-4`}>
           <p className="mb-4">Delete the list “{listName}”? Its highlights stay in your library.</p>
           <form onSubmit={handleDeleteConfirm} className="grid grid-cols-2 gap-2">
             <Button variant="ghost" onClick={handleCancel} text="Cancel" />
@@ -68,13 +69,13 @@ export default function ListsPage() {
     }
 
     return (
-      <div className={isEditing ? `${activeCardClasses} my-3 flex` : "relative"}>
+      <div className={`flex items-start ${isEditing ? activeCardClasses : cardClasses}`}>
         {!isEditing ? (
           <>
             <Link to={`/lists/${listId}`} className={rowLinkClasses}>
               {listName}
             </Link>
-            <div className={`${rowActionClasses} top-2`}>
+            <div className="p-1.5">
               <ListOptions
                 activeOption={activeOption}
                 listId={listId}
@@ -104,7 +105,7 @@ export default function ListsPage() {
 
   function StarredList() {
     return (
-      <div>
+      <div className={`flex ${cardClasses}`}>
         <Link to="/starred" className={rowLinkClasses}>
           <BiSolidStar size={20} aria-hidden="true" />
           Starred
@@ -124,6 +125,7 @@ export default function ListsPage() {
 
     function handleFormSubmit(event: React.FormEvent) {
       event.preventDefault();
+      console.log(newListName);
       addList({ name: newListName, highlightIds: [] });
       setIsFormActive(false);
     }
@@ -160,7 +162,7 @@ export default function ListsPage() {
   if (!lists || lists.length <= 0) {
     return (
       <Page title="Lists">
-        <div className={`${ruledListClasses} ${ruleBottomClasses} mb-4`}>
+        <div className="mb-4">
           <StarredList />
         </div>
         <p className="mb-4">Group highlights into lists of your own. They will appear here.</p>
@@ -171,7 +173,7 @@ export default function ListsPage() {
 
   return (
     <Page title="Lists">
-      <div className={`${ruledListClasses} ${ruleBottomClasses} mb-6`}>
+      <div className="mb-4 grid gap-2">
         <StarredList />
         {lists.map((list) => (
           <List listId={list.id} listName={list.name} key={list.id} />
