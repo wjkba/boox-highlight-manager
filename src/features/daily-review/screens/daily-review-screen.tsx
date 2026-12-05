@@ -6,7 +6,7 @@ import { Highlight } from "@/lib/store";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import EmptyState from "@/components/ui/empty-state";
-import { cardClasses, errorTextClasses, metaTextClasses } from "@/components/ui/styles";
+import { errorTextClasses, metaTextClasses } from "@/components/ui/styles";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import type { ElementType } from "react";
@@ -29,7 +29,7 @@ function ReviewShell({
         padForButtons ? "pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0" : ""
       }`}
     >
-      <div className="w-full max-w-[600px] px-4 lg:max-w-[1200px]">
+      <div className="w-full max-w-[832px] px-4 lg:max-w-[1200px]">
         <FocusHeader />
         <main className="lg:pt-8">{children}</main>
       </div>
@@ -180,9 +180,9 @@ export default function DailyReviewPage({
   if (isLoading || reviewStatus === undefined) {
     return (
       <ReviewShell busy>
-        <Page title="Daily review" width="narrow">
-          <div className={`${cardClasses} p-6`}>
-            <output aria-live="polite" className="font-literata text-lg">
+        <Page title="Daily review" width="reading">
+          <div className="pt-2 sm:pt-4">
+            <output aria-live="polite" className="font-literata text-xl sm:text-2xl">
               Loading today’s highlights…
             </output>
             <div className="mt-6 grid gap-3" aria-hidden="true">
@@ -199,7 +199,7 @@ export default function DailyReviewPage({
   if (loadError) {
     return (
       <ReviewShell>
-        <Page title="Daily review" width="narrow">
+        <Page title="Daily review" width="reading">
           <EmptyState
             title="Review unavailable"
             action={
@@ -222,7 +222,7 @@ export default function DailyReviewPage({
   ) {
     return (
       <ReviewShell>
-        <Page title="Daily review" width="narrow">
+        <Page title="Daily review" width="reading">
           <EmptyState
             title="Nothing is due today"
             action={
@@ -245,7 +245,7 @@ export default function DailyReviewPage({
     const { streak } = reviewStatus;
     return (
       <ReviewShell>
-        <Page title="Daily review" width="narrow">
+        <Page title="Daily review" width="reading">
           <EmptyState
             title="Done for today"
             action={
@@ -284,7 +284,7 @@ export default function DailyReviewPage({
               Highlight {currentIndex + 1} of {dailyHighlights.length}
             </output>
           }
-          width="narrow"
+          width="reading"
         >
           {actionError && (
             <p className={`mb-4 ${errorTextClasses}`} role="alert">
