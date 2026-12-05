@@ -8,4 +8,5 @@ export const updateList = store.updateList;
 export const deleteList = store.deleteList;
 /** Missing highlights are skipped. */
 export const getListHighlights = store.getHighlightsByIds;
+export const getStarredCount = async () => (await store.getStarredHighlights()).length;
 export const getListBooks = () => store.getBooks();

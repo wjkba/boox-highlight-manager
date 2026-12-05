@@ -16,6 +16,8 @@ interface BookCardProps {
   bookId: number;
   bookTitle: string;
   bookAuthor: string;
+  /** Undefined while counts load. */
+  highlightCount?: number;
   activeOption: number | null;
   setActiveOption: (bookId: number | null) => void;
 }
@@ -24,6 +26,7 @@ export default function BookCard({
   bookId,
   bookTitle,
   bookAuthor,
+  highlightCount,
   activeOption,
   setActiveOption,
 }: BookCardProps) {
@@ -67,7 +70,7 @@ export default function BookCard({
 
   if (isEditing) {
     return (
-      <div className={activeCardClasses}>
+      <div className={`col-span-full ${activeCardClasses}`}>
         <form onSubmit={handleEditConfirm} className="grid gap-4 p-4">
           <div>
             <label htmlFor={`bookTitle-${bookId}`} className={labelClasses}>
@@ -102,7 +105,7 @@ export default function BookCard({
 
   if (isDeleting) {
     return (
-      <div className={`${activeCardClasses} p-4`}>
+      <div className={`col-span-full ${activeCardClasses} p-4`}>
         <p className="mb-4">
           Delete “{bookTitle}” by {bookAuthor} and all of its highlights?
         </p>
@@ -114,16 +117,22 @@ export default function BookCard({
     );
   }
 
+  // A cover-shaped tile, like the shelf in the Boox library.
   return (
-    <div className={`flex items-start ${cardClasses}`}>
+    <div className={`relative ${cardClasses}`}>
       <Link
-        className={`min-h-14 flex-1 p-4 ${pressableCardClasses}`}
+        className={`group flex aspect-[3/4] flex-col rounded-[3px] p-4 ${pressableCardClasses}`}
         to={`/books/${bookId}`}
       >
-        <p className="text-lg">{bookTitle}</p>
-        <p className={metaTextClasses}>{bookAuthor}</p>
+        <p className="line-clamp-5 break-words font-literata text-lg leading-snug">{bookTitle}</p>
+        <p className={`mt-2 line-clamp-2 group-active:text-inherit ${metaTextClasses}`}>{bookAuthor}</p>
+        {highlightCount !== undefined && (
+          <p className={`mt-auto pr-10 tabular-nums group-active:text-inherit ${metaTextClasses}`}>
+            {highlightCount} {highlightCount === 1 ? "highlight" : "highlights"}
+          </p>
+        )}
       </Link>
-      <div className="p-1.5">
+      <div className="absolute bottom-1 right-1">
         <BookOptions
           setIsEditing={setIsEditing}
           setIsDeleting={setIsDeleting}
