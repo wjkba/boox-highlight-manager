@@ -52,7 +52,7 @@ export default function ExcludeSettings() {
     return (
       <button
         type="button"
-        className={`flex min-h-11 items-center gap-2 border border-neutral-900 px-3 text-sm can-hover:hover:bg-neutral-100 dark:border-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`}
+        className={`flex min-h-11 items-center gap-2 rounded-sm border border-neutral-900 px-3 text-sm can-hover:hover:bg-neutral-100 dark:border-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`}
         onClick={handleIncludeBook}
         aria-label={`Remove ${bookTitle} from excluded books`}
       >

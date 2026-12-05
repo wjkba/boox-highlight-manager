@@ -41,7 +41,7 @@ An e-ink screen is reflective paper with slow, visible refreshes — not a dimme
 
 The signature e-ink pattern (Onyx Boox native UI, controller-era Kindle):
 
-- **Flat outlined buttons**: transparent/white background, **1px black border**, black text, **square corners**, no shadows.
+- **Flat outlined buttons**: transparent/white background, **1px black border**, black text, **small corners** (2px on buttons, fields and icon buttons; 4px on cards, panels and menus — current Boox firmware rounds its controls lightly), no shadows.
 - **No primary/secondary distinction** — one button style; rank actions by layout (position, full-width), not decoration.
 - **Pressed (`:active`) = inversion**: background flips to solid black, text to white. This is the "click" feedback — maximal contrast, survives grayscale and fast refresh modes.
 - **No `:hover` styles at all.** If you must soften hover on desktop, gate it behind `(hover: hover) and (pointer: fine)` — but even then prefer a light grey fill (`#f5f5f5`), text stays black.
@@ -112,7 +112,7 @@ background: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 4px);
 
 ## 12. Reference implementation (this repo) — patterns to copy
 
-- Outlined square buttons, identical variants, `active:bg-black active:text-white` inversion (§5).
+- Outlined buttons with 2px corners (cards 4px), identical variants, `active:bg-black active:text-white` inversion (§5).
 - `can-hover:` gating of all hover fills so touch/stylus never gets ghost hover states.
 - 44px (`min-h-11`) universal touch targets + safe-area padding.
 - Borders-not-shadows: flat 1px card/panel borders; editing state upgrades border to full black.
