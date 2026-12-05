@@ -1,4 +1,4 @@
-import { useBooks } from "../hooks";
+import { useBooks, useHighlightCounts } from "../hooks";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BookCard from "../components/book-card";
@@ -9,6 +9,7 @@ import Button from "@/components/ui/button";
 export default function BooksPage() {
   const [activeOption, setActiveOption] = useState<number | null>(null);
   const books = useBooks();
+  const highlightCounts = useHighlightCounts();
   const navigate = useNavigate();
 
   function showBooks() {
@@ -23,6 +24,7 @@ export default function BooksPage() {
               bookId={book.id}
               bookTitle={book.bookTitle}
               bookAuthor={book.bookAuthor}
+              highlightCount={highlightCounts ? (highlightCounts.get(book.id) ?? 0) : undefined}
             />
           ))}
         </>
@@ -43,7 +45,7 @@ export default function BooksPage() {
   }
   return (
     <Page title="Books">
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{showBooks()}</div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{showBooks()}</div>
     </Page>
   );
 }
