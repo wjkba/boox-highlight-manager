@@ -1,7 +1,6 @@
 import { useStarredHighlights, useHighlightBooks } from "../hooks";
 import HighlightCard from "../components/highlight-card";
 import Page from "@/components/ui/page";
-import { ruledListClasses } from "@/components/ui/styles";
 import EmptyState from "@/components/ui/empty-state";
 
 export default function StarredPage() {
@@ -16,7 +15,7 @@ export default function StarredPage() {
         </EmptyState>
       )}
       {starredHighlights && starredHighlights.length > 0 && (
-        <div className={ruledListClasses}>
+        <div className="grid gap-2">
           {starredHighlights.map((highlight) => (
             <HighlightCard
               key={highlight.id}

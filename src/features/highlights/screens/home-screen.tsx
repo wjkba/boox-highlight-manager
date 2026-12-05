@@ -1,23 +1,16 @@
-import { useHighlightBooks, useRecentHighlights } from "../hooks";
-import Attribution from "@/components/ui/attribution";
+import { useRecentHighlights } from "../hooks";
 import { BiSolidFlame } from "react-icons/bi";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import {
   cardClasses,
   metaTextClasses,
-  quoteClasses,
-  ruledListClasses,
-  ruledRowLinkClasses,
+  pressableCardClasses,
   sectionDividerClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
 import type { ElementType } from "react";
-import type { Highlight } from "@/lib/store";
 import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
-
-/** Stable fallback so the books query isn't re-subscribed on every render while loading. */
-const NO_HIGHLIGHTS: Highlight[] = [];
 
 export default function Home({
   ImportDatabaseComponent,
@@ -31,7 +24,6 @@ export default function Home({
 }) {
   const navigate = useNavigate();
   const highlights = useRecentHighlights();
-  const books = useHighlightBooks(highlights ?? NO_HIGHLIGHTS);
   // Treated as done while loading, so the review prompt doesn't flash.
   const isReviewCompleted = reviewStatus?.completedToday ?? true;
   const streakCount = reviewStatus?.streak ?? 0;
@@ -88,16 +80,14 @@ export default function Home({
                 See all
               </Link>
             </div>
-            <ul className={ruledListClasses}>
+            <ul className="grid gap-2 sm:grid-cols-3">
               {highlights.map((highlight) => (
                 <li key={highlight.id}>
-                  <Link to={`/highlight/${highlight.id}`} className={`${ruledRowLinkClasses} py-5`}>
-                    <blockquote className={`${quoteClasses} line-clamp-4`}>{highlight.quote}</blockquote>
-                    <Attribution
-                      book={books?.[highlight.bookId]}
-                      starred={highlight.starred}
-                      className="mt-3"
-                    />
+                  <Link
+                    to={`/highlight/${highlight.id}`}
+                    className={`${cardClasses} block h-full p-4 font-literata leading-relaxed lg:px-5 ${pressableCardClasses}`}
+                  >
+                    <span className="line-clamp-5">{highlight.quote}</span>
                   </Link>
                 </li>
               ))}

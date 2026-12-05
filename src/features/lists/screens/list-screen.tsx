@@ -5,7 +5,6 @@ import { Book, Highlight, List } from "@/lib/store";
 import { useEffect, useState } from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 import Page from "@/components/ui/page";
-import { ruledListClasses } from "@/components/ui/styles";
 import EmptyState from "@/components/ui/empty-state";
 
 async function fetchHighlights(list: List) {
@@ -43,7 +42,7 @@ export default function ListPage({ HighlightCardComponent }: { HighlightCardComp
   if (list && highlights) {
     return (
       <Page title={list.name} back={back}>
-        <div className={ruledListClasses}>
+        <div className="grid gap-2">
           {highlights.map((highlight) => (
             <HighlightCardComponent
               key={highlight.id}
