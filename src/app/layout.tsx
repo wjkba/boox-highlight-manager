@@ -8,7 +8,7 @@ function ContentFallback() {
   return (
     <div
       aria-busy="true"
-      className="min-h-[240px] w-full border border-stone-400 p-6 dark:border-stone-500"
+      className="min-h-[240px] w-full rounded border border-stone-500 p-6 dark:border-stone-400"
     >
       <div className="h-4 w-1/3 bg-stone-200 dark:bg-neutral-700" />
       <div className="mt-4 h-3 w-2/3 bg-stone-200 dark:bg-neutral-700" />

@@ -21,7 +21,7 @@ const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
       aria-checked={checked}
       onClick={() => onCheckedChange(!checked)}
       className={[
-        "relative inline-flex min-h-11 items-center gap-2 border border-neutral-900 bg-transparent px-2",
+        "relative inline-flex min-h-11 items-center gap-2 rounded-sm border border-neutral-900 bg-transparent px-2",
         "can-hover:hover:bg-neutral-100 active:bg-neutral-200 can-hover:active:bg-neutral-200",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
         "dark:border-neutral-100 dark:bg-transparent can-hover:dark:hover:bg-neutral-800 dark:active:bg-neutral-700 can-hover:dark:active:bg-neutral-700",
@@ -34,7 +34,7 @@ const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
     >
       <span
         className={[
-          "relative h-7 w-14 overflow-hidden border border-neutral-900 dark:border-neutral-100",
+          "relative h-7 w-14 overflow-hidden rounded-sm border border-neutral-900 dark:border-neutral-100",
           checked
             ? "bg-neutral-900 dark:bg-neutral-100"
             : "bg-neutral-100 dark:bg-neutral-900",
@@ -44,7 +44,7 @@ const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
       >
         <span
           className={[
-            "absolute top-1 left-1 h-5 w-5 border border-neutral-900 dark:border-neutral-100",
+            "absolute top-1 left-1 h-5 w-5 rounded-sm border border-neutral-900 dark:border-neutral-100",
             checked
               ? "translate-x-7 bg-neutral-100 dark:bg-neutral-900"
               : "translate-x-0 bg-neutral-900 dark:bg-neutral-100",

@@ -11,7 +11,7 @@ import {
 import { SyncStatusText } from "./sync-status";
 import { useTheme } from "./use-theme";
 
-const rowClasses = "flex min-h-11 w-full items-center gap-3 p-2";
+const rowClasses = "flex min-h-11 w-full items-center gap-3 rounded-sm p-2";
 const restingRowClasses = `text-neutral-800 can-hover:hover:bg-neutral-100 dark:text-neutral-100 can-hover:dark:hover:bg-neutral-700 ${pressedClasses}`;
 
 function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
@@ -35,7 +35,7 @@ function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-const utilityClasses = `inline-flex min-h-11 items-center px-2 text-sm font-medium ${pressedClasses}`;
+const utilityClasses = `inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium ${pressedClasses}`;
 const restingUtilityClasses =
   "text-neutral-600 can-hover:hover:text-neutral-900 can-hover:hover:underline dark:text-neutral-300 can-hover:dark:hover:text-neutral-100";
 const currentUtilityClasses =
