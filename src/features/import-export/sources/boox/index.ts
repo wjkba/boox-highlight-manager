@@ -1,1 +1,1 @@
-export { parseBooxFile, parseBooxText } from "./parser";
+export { parseBooxText } from "./parser";

@@ -1,5 +1,5 @@
 import { HomeScreen } from "@/features/highlights";
-import { ImportDatabase, UploadBoox } from "@/features/import-export";
+import { ImportDatabase, ImportHighlights } from "@/features/import-export";
 import { useReviewStatus } from "@/features/daily-review";
 
 export default function HomeRoute() {
@@ -7,7 +7,7 @@ export default function HomeRoute() {
   return (
     <HomeScreen
       ImportDatabaseComponent={ImportDatabase}
-      UploadBooxComponent={UploadBoox}
+      ImportHighlightsComponent={ImportHighlights}
       reviewStatus={reviewStatus}
     />
   );

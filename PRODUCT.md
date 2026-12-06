@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary: people who read on an Onyx Boox (NeoReader) or with KOReader and want to keep, organize and revisit the passages they highlight. They import exports from their reader, browse by book, group highlights into lists, star favorites, and come back through a daily review.
+Primary: people who read on a Kindle, an Onyx Boox (NeoReader) or with KOReader and want to keep, organize and revisit the passages they highlight. They import exports from their reader, browse by book, group highlights into lists, star favorites, and come back through a daily review.
 
 Secondary: self-hosters who want the same library on their phone, e-reader and desktop, and run the sync server themselves.
 
@@ -18,11 +18,11 @@ A local-first highlight manager: import, organize, review and export reading hig
 
 ## Positioning
 
-Built around e-reader exports (Onyx Boox and KOReader JSON) and local-first ownership. The browser-only version never talks to a server; multi-device sync is available only from a server the user runs themselves.
+Built around e-reader exports (Kindle My Clippings.txt, Onyx Boox TXT and KOReader JSON) and local-first ownership. The browser-only version never talks to a server; multi-device sync is available only from a server the user runs themselves.
 
 ## Operating Context
 
-- Highlights come from an Onyx Boox export or a KOReader JSON export; the user confirms book details before saving.
+- Highlights come from a Kindle My Clippings.txt (many books in one file; the user picks which), an Onyx Boox export or a KOReader JSON export; the user confirms book details before saving. Kindle notes and bookmarks are not imported.
 - Used on desktop, phone, and in e-reader browsers.
 - Two builds of the same app: the browser-only version at booxmanager.netlify.app (data in the browser's IndexedDB, no account), and the self-hosted build (Docker image with Bun, Hono and SQLite) that keeps a full local copy on each device, works offline and syncs in the background. Sign-in on the self-hosted build goes through a reverse proxy or OpenID Connect (beta).
 - Moving between builds happens through backup export and restore.

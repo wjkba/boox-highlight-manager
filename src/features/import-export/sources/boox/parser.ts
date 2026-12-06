@@ -1,12 +1,9 @@
 import { parse } from "date-fns";
 import type { ParsedBook } from "../types";
 import type { NewHighlight } from "@/lib/store";
+import { cleanText } from "../text";
 
 const HIGHLIGHT_BREAK = "-------------------";
-
-function cleanText(text: string): string {
-  return text.replace(/\n/g, " ").replace(/\xa0/g, " ").trim();
-}
 
 function extractBookInfo(firstLine: string) {
   const titleStart = firstLine.indexOf("<<");
@@ -48,8 +45,4 @@ export function parseBooxText(content: string): ParsedBook {
   if (!lines[0]?.trim()) throw new Error("Boox annotations file is empty.");
   const { bookTitle, bookAuthor } = extractBookInfo(lines[0]);
   return { bookTitle, bookAuthor, highlights: extractHighlights(lines) };
-}
-
-export function parseBooxFile(file: File): Promise<ParsedBook> {
-  return file.text().then(parseBooxText);
 }

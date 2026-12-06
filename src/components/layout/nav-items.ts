@@ -57,7 +57,7 @@ const IMPORT: NavItem = {
   to: "/import",
   label: "Import",
   icon: BiImport,
-  description: "Boox, KOReader or a backup file",
+  description: "Kindle, Boox, KOReader or a backup",
 };
 const EXPORT: NavItem = {
   to: "/export",
@@ -75,7 +75,7 @@ const HELP: NavItem = {
   to: "/help",
   label: "Help",
   icon: BiHelpCircle,
-  description: "Exporting annotations from Boox",
+  description: "Getting highlights off your e-reader",
 };
 
 /** Occasional actions, grouped on the mobile More screen. */

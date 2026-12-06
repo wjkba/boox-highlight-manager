@@ -9,7 +9,7 @@ import type { ElementType } from "react";
 import { ScrollRestoration } from "react-router-dom";
 import { type Highlight } from "@/lib/store";
 
-export default function AllHighlightsPage({ UploadBooxComponent }: { UploadBooxComponent: ElementType }) {
+export default function AllHighlightsPage({ ImportHighlightsComponent }: { ImportHighlightsComponent: ElementType }) {
   const [sortOption, setSortOption] = useState("dateHighlighted");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
 
@@ -42,7 +42,7 @@ export default function AllHighlightsPage({ UploadBooxComponent }: { UploadBooxC
   if (allHighlights && allHighlights.length <= 0) {
     return (
       <Page title="Highlights" width="narrow">
-        <UploadBooxComponent />
+        <ImportHighlightsComponent />
       </Page>
     );
   }
