@@ -3,7 +3,7 @@
 
 services:
   highlights:
-    image: ghcr.io/wjkba/boox-highlight-manager:latest
+    image: ghcr.io/wjkba/rereads:latest
     restart: unless-stopped
     ports:
       - "8080:8080"
