@@ -12,6 +12,7 @@ import {
   cardClasses,
   fieldClasses,
   metaTextClasses,
+  readingQuoteClasses,
 } from "@/components/ui/styles";
 
 interface HighlightCardProps {
@@ -21,7 +22,7 @@ interface HighlightCardProps {
   book?: Book;
   starred: boolean;
   options?: CardOptions[];
-  /** "reading" on the single highlight page: a larger quote with more room. */
+  /** "reading" on the single highlight page: book-page type and more room. */
   size?: "list" | "reading";
 }
 export default function HighlightCard({
@@ -78,7 +79,7 @@ export default function HighlightCard({
           />
         ) : (
           <blockquote
-            className={`max-w-prose text-pretty font-literata ${isReading ? "text-xl leading-relaxed sm:text-2xl" : "leading-[clamp(1.4em,_1.5em+0.5vw,_1.65em)]"}`}
+            className={`max-w-prose text-pretty font-literata ${isReading ? readingQuoteClasses(text) : "leading-[clamp(1.4em,_1.5em+0.5vw,_1.65em)]"}`}
           >
             {text}
           </blockquote>

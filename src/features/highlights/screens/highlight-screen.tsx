@@ -10,7 +10,7 @@ export default function HighlightPage() {
   const book = useHighlightBook(highlight?.bookId);
 
   return (
-    <Page back={{ to: "/all", label: "Highlights" }}>
+    <Page back={{ to: "/all", label: "Highlights" }} width="narrow">
       {highlight && (
         <HighlightCard
           key={highlight.id}
