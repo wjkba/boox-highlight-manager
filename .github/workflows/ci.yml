@@ -49,10 +49,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          # The old name keeps installs from before the rename updating; drop it at 1.0.
-          images: |
-            ghcr.io/wjkba/eink-highlights
-            ghcr.io/wjkba/boox-highlight-manager
+          images: ghcr.io/${{ github.repository }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -77,6 +74,6 @@ jobs:
       - uses: actions/attest-build-provenance@v2
         if: github.event_name != 'pull_request'
         with:
-          subject-name: ghcr.io/wjkba/eink-highlights
+          subject-name: ghcr.io/${{ github.repository }}
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true

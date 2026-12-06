@@ -139,8 +139,6 @@ Pull the new image and restart. The database schema upgrades itself on start. Do
 docker compose pull && docker compose up -d
 ```
 
-Before 0.10 the image was `ghcr.io/wjkba/boox-highlight-manager`. It keeps getting the same releases until 1.0, but switch the `image:` line to `ghcr.io/wjkba/eink-highlights` when you next upgrade.
-
 ## How sync works
 
 - Every device keeps a full copy in IndexedDB. A Dexie middleware records each local write in an outbox, in the same transaction as the write. Writes never wait for the network.
