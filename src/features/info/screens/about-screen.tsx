@@ -1,3 +1,3 @@
 export default function AboutPage() {
-  return <p>This is a work in progress onyx boox highlights manager app</p>;
+  return <p>Eink Highlights brings back a few of your e-reader highlights every day.</p>;
 }
