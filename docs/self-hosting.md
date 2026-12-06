@@ -8,7 +8,7 @@ The server is one Docker image (Bun, Hono and SQLite, about 110 MB) and stores e
 
 ```sh
 docker run -d --name highlights -p 8080:8080 -v highlights-data:/data \
-  ghcr.io/wjkba/boox-highlight-manager:latest
+  ghcr.io/wjkba/eink-highlights:latest
 ```
 
 Or with Compose, using [`compose.yaml`](../compose.yaml) from this repository:
@@ -27,7 +27,7 @@ Images are published for `linux/amd64` and `linux/arm64`, so a Raspberry Pi work
 
 ## Moving your library from the browser version
 
-The browser version at booxmanager.netlify.app keeps its data in that site's storage, which your server can't read. To bring it over:
+The browser version at eink-highlights.netlify.app (or the old booxmanager.netlify.app) keeps its data in that site's storage, which your server can't read. To bring it over:
 
 1. In the browser version, open **Export** and use **Export backup** under "Full backup".
 2. In your self-hosted app, open **Import** and use **Restore a backup** with that file.
@@ -85,7 +85,7 @@ environment:
 ### OpenID Connect (`AUTH_MODE=oidc`)
 
 > [!NOTE]
-> OIDC sign-in is in beta. Automated tests cover it against a test provider, but nobody has run it against a real identity provider yet. If it works with yours, or doesn't, please [open an issue](https://github.com/wjkba/boox-highlight-manager/issues).
+> OIDC sign-in is in beta. Automated tests cover it against a test provider, but nobody has run it against a real identity provider yet. If it works with yours, or doesn't, please [open an issue](https://github.com/wjkba/eink-highlights/issues).
 
 Sign in with any OpenID Connect provider, such as Pocket ID, Authentik, Authelia, Keycloak, Zitadel or Google. Register a client with the redirect URI `<PUBLIC_URL>/auth/callback`, then:
 
@@ -138,6 +138,8 @@ Pull the new image and restart. The database schema upgrades itself on start. Do
 ```sh
 docker compose pull && docker compose up -d
 ```
+
+Before 0.10 the image was `ghcr.io/wjkba/boox-highlight-manager`. It keeps getting the same releases until 1.0, but switch the `image:` line to `ghcr.io/wjkba/eink-highlights` when you next upgrade.
 
 ## How sync works
 

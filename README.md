@@ -1,8 +1,8 @@
 # Eink Highlights
 
-[![CI](https://github.com/wjkba/boox-highlight-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/wjkba/boox-highlight-manager/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/wjkba/boox-highlight-manager?include_prereleases)](https://github.com/wjkba/boox-highlight-manager/releases)
-[![License](https://img.shields.io/github/license/wjkba/boox-highlight-manager)](LICENSE)
+[![CI](https://github.com/wjkba/eink-highlights/actions/workflows/ci.yml/badge.svg)](https://github.com/wjkba/eink-highlights/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wjkba/eink-highlights?include_prereleases)](https://github.com/wjkba/eink-highlights/releases)
+[![License](https://img.shields.io/github/license/wjkba/eink-highlights)](LICENSE)
 
 A self-hosted Readwise alternative for e-reader highlights. Import what you
 highlighted on a Kindle, a Boox or in KOReader, and Eink Highlights brings a few
@@ -40,7 +40,7 @@ aren't e-ink.
 
 ### In your browser
 
-Open [booxmanager.netlify.app](https://booxmanager.netlify.app/) and import a
+Open [eink-highlights.netlify.app](https://eink-highlights.netlify.app/) and import a
 file. There is no account and no server: the library lives in that browser's
 storage, so make a backup now and then.
 
@@ -50,7 +50,7 @@ For the same library on your e-reader, phone and computer, run the server:
 
 ```sh
 docker run -d --name highlights -p 8080:8080 -v highlights-data:/data \
-  ghcr.io/wjkba/boox-highlight-manager:latest
+  ghcr.io/wjkba/eink-highlights:latest
 ```
 
 Open http://localhost:8080. Each device keeps a full copy of the library, so
@@ -73,9 +73,9 @@ Backups made by any version keep importing into newer ones.
 ## PRs and issues are welcome
 
 Contributions are welcome. Please open an
-[issue](https://github.com/wjkba/boox-highlight-manager/issues) to report a bug
+[issue](https://github.com/wjkba/eink-highlights/issues) to report a bug
 or suggest an improvement, or submit a
-[pull request](https://github.com/wjkba/boox-highlight-manager/pulls) with a
+[pull request](https://github.com/wjkba/eink-highlights/pulls) with a
 proposed change.
 
 ## Development

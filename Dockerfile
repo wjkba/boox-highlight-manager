@@ -34,5 +34,5 @@ CMD ["bun", "index.js"]
 
 LABEL org.opencontainers.image.title="Eink Highlights" \
       org.opencontainers.image.description="Eink Highlights: daily review for Kindle, Boox and KOReader highlights, self-hosted" \
-      org.opencontainers.image.source="https://github.com/wjkba/boox-highlight-manager" \
+      org.opencontainers.image.source="https://github.com/wjkba/eink-highlights" \
       org.opencontainers.image.licenses="AGPL-3.0-only"

@@ -24,7 +24,7 @@ Built around e-reader exports (Kindle My Clippings.txt, Onyx Boox TXT and KORead
 
 - Highlights come from a Kindle My Clippings.txt (many books in one file; the user picks which), an Onyx Boox export or a KOReader JSON export; the user confirms book details before saving. Kindle notes and bookmarks are not imported.
 - Used on desktop, phone, and in e-reader browsers.
-- Two builds of the same app: the browser-only version at booxmanager.netlify.app (data in the browser's IndexedDB, no account), and the self-hosted build (Docker image with Bun, Hono and SQLite) that keeps a full local copy on each device, works offline and syncs in the background. Sign-in on the self-hosted build goes through a reverse proxy or OpenID Connect (beta).
+- Two builds of the same app: the browser-only version at eink-highlights.netlify.app (data in the browser's IndexedDB, no account), and the self-hosted build (Docker image with Bun, Hono and SQLite) that keeps a full local copy on each device, works offline and syncs in the background. Sign-in on the self-hosted build goes through a reverse proxy or OpenID Connect (beta).
 - Moving between builds happens through backup export and restore.
 
 ## Capabilities and Constraints
@@ -37,7 +37,7 @@ Built around e-reader exports (Kindle My Clippings.txt, Onyx Boox TXT and KORead
 
 ## Brand Commitments
 
-- Name: Eink Highlights (formerly Onyx Boox Highlight Manager). Not affiliated with Onyx or BOOX; device names appear only to say which exports are supported. The repo slug, the self-hosted image `ghcr.io/wjkba/boox-highlight-manager` and booxmanager.netlify.app keep the old name for now.
+- Name: Eink Highlights (formerly Onyx Boox Highlight Manager). Not affiliated with Onyx or BOOX; device names appear only to say which exports are supported. The repo is wjkba/eink-highlights and the image `ghcr.io/wjkba/eink-highlights`; until 1.0 the image is also published under the old `ghcr.io/wjkba/boox-highlight-manager` so existing installs keep updating. booxmanager.netlify.app stays up as a frozen build (branch `booxmanager-sunset`) that asks people to carry a backup to eink-highlights.netlify.app, because its data is tied to that origin.
 - Open source; issues and pull requests are welcome.
 
 ## Evidence on Hand
