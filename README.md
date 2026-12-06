@@ -1,14 +1,33 @@
-# Eink Highlights
+<p align="center">
+  <img src="assets/icon.png" width="72" alt="">
+</p>
 
-[![CI](https://github.com/wjkba/eink-highlights/actions/workflows/ci.yml/badge.svg)](https://github.com/wjkba/eink-highlights/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/wjkba/eink-highlights?include_prereleases)](https://github.com/wjkba/eink-highlights/releases)
-[![License](https://img.shields.io/github/license/wjkba/eink-highlights)](LICENSE)
+<h1 align="center">Eink Highlights</h1>
 
-A self-hosted Readwise alternative for e-reader highlights. Import what you
-highlighted on a Kindle, a Boox or in KOReader, and Eink Highlights brings a few
-passages back every day so you actually see them again.
+<p align="center">
+  <b>Your e-reader highlights, back every day.</b><br>
+  Import what you highlighted on a Kindle, a Boox or in KOReader.<br>
+  Each day Eink Highlights shows you five of them again, on your phone, your computer or the e-reader itself.
+</p>
 
-<img alt="Home screen with the daily review and the newest highlights" src="assets/screenshots/desktop-home.png">
+<p align="center">
+  <a href="https://eink-highlights.netlify.app/"><b>Open in your browser</b></a>
+  &nbsp;·&nbsp;
+  <a href="#on-your-own-server"><b>Host it yourself</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://eink-highlights.netlify.app/help">Getting highlights off your e-reader</a>
+</p>
+
+<p align="center">
+  <img alt="Daily review on a phone, in front of the home screen on a computer" src="assets/hero.png">
+</p>
+
+<p align="center">
+  <sub>Free and open source · No account · Works offline · Built for e-ink screens</sub>
+</p>
+
+A free, open-source and self-hostable take on Readwise's daily review, made
+for people who read on an e-reader.
 
 ## What it does
 
@@ -31,9 +50,9 @@ or computer it installs as an app, and there's a dark theme for screens that
 aren't e-ink.
 
 <p align="center">
-  <img alt="Daily review on a phone" src="assets/screenshots/mobile-review.png" width="30%">
   <img alt="Home on a phone" src="assets/screenshots/mobile-home.png" width="30%">
   <img alt="Books on a phone" src="assets/screenshots/mobile-books.png" width="30%">
+  <img alt="Picking which books to bring in from a Kindle's My Clippings.txt" src="assets/screenshots/mobile-kindle.png" width="30%">
 </p>
 
 ## Two ways to use it

@@ -2,14 +2,14 @@
  * README screenshots and the sync GIF, taken from the sample library.
  *
  *   pnpm exec playwright install chromium   # once
- *   bun scripts/screenshots.ts              # PNGs into assets/screenshots/
+ *   bun scripts/screenshots.ts              # PNGs into assets/screenshots/, plus assets/hero.png
  *   bun scripts/screenshots.ts --gif        # also assets/sync.gif (needs ffmpeg)
  *
  * Builds the app into a temp folder and serves it on spare ports, so nothing
  * you have running is touched.
  */
 import { spawn, type Subprocess } from "bun";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Browser, type BrowserContextOptions, type Page } from "playwright";
@@ -19,6 +19,7 @@ const root = join(import.meta.dir, "..");
 const outDir = join(root, "assets", "screenshots");
 const tmp = mkdtempSync(join(tmpdir(), "highlights-shots-"));
 const libraryFile = join(tmp, "library.json");
+const clippingsFile = join(tmp, "My Clippings.txt");
 const processes: Subprocess[] = [];
 
 const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 };
@@ -85,15 +86,36 @@ async function openReview(page: Page, base: string) {
   throw new Error(`No seed opens the review on "${REVIEW_FIRST}"`);
 }
 
-/** The screenshots the README shows: home on desktop, then home, review and books on a phone. */
+/** The sample library as a Kindle My Clippings.txt, for the import screenshot. */
+function sampleClippings() {
+  const { books, highlights } = buildSampleLibrary();
+  return highlights
+    .map(({ bookId, quote }, index) => {
+      const book = books.find((candidate) => candidate.id === bookId)!;
+      const location = 100 + index * 37;
+      return `${book.bookTitle} (${book.bookAuthor})\n` +
+        `- Your Highlight on Location ${location}-${location + 3} | Added on Sunday, November 1, 2026 9:15:32 PM\n\n` +
+        `${quote}\n==========\n`;
+    })
+    .join("");
+}
+
+/** The screenshots the README shows: home on desktop, then home, review, books and a Kindle import on a phone. */
 async function screenshots(browser: Browser, base: string) {
   mkdirSync(outDir, { recursive: true });
   const home = (page: Page) => page.goto(`${base}/home`).then(() => page.getByText("Newest highlights").waitFor());
   const books = (page: Page) => page.goto(`${base}/books`).then(() => page.getByText("Meditations").waitFor());
   const review = (page: Page) => openReview(page, base);
+  const kindle = async (page: Page) => {
+    await page.goto(`${base}/import`);
+    await page.selectOption("#import-source", "kindle");
+    await page.setInputFiles("#import-file", clippingsFile);
+    await page.getByRole("button", { name: "Upload" }).click();
+    await page.getByRole("button", { name: /^Save \d+ books$/ }).waitFor();
+  };
   const devices = [
     ["desktop", DESKTOP, { home }],
-    ["mobile", MOBILE, { home, review, books }],
+    ["mobile", MOBILE, { home, review, books, kindle }],
   ] as const;
   for (const [device, options, shots] of devices) {
     const page = await newPage(browser, options);
@@ -105,6 +127,22 @@ async function screenshots(browser: Browser, base: string) {
     }
     await page.context().close();
   }
+}
+
+/** The README's top image: the phone's daily review in front of the desktop home screen. */
+async function hero(browser: Browser) {
+  const image = (name: string) =>
+    `data:image/png;base64,${readFileSync(join(outDir, `${name}.png`)).toString("base64")}`;
+  const page = await browser.newPage({ viewport: { width: 1400, height: 940 }, deviceScaleFactor: 1.5 });
+  await page.setContent(`<style>
+    body { margin: 0; }
+    img { position: absolute; display: block; border: 1px solid #a3a3a3; box-shadow: 0 12px 40px rgb(0 0 0 / 0.18); }
+    .desktop { left: 20px; top: 20px; width: 1200px; border-radius: 10px; }
+    .phone { right: 20px; bottom: 20px; width: 380px; border: 8px solid #171717; border-radius: 36px; }
+  </style>
+  <img class="desktop" src="${image("desktop-home")}"><img class="phone" src="${image("mobile-review")}">`);
+  await page.screenshot({ path: join(root, "assets", "hero.png"), omitBackground: true });
+  await page.close();
 }
 
 /** A phone adds a highlight; the desktop next to it shows it a moment later. */
@@ -159,6 +197,7 @@ async function syncGif(browser: Browser, base: string) {
 
 try {
   writeFileSync(libraryFile, JSON.stringify(buildSampleLibrary()));
+  writeFileSync(clippingsFile, sampleClippings());
   const withGif = process.argv.includes("--gif");
   await build(join(tmp, "web"));
   if (withGif) await build(join(tmp, "web-sync"), { VITE_BACKEND: "server" });
@@ -167,6 +206,7 @@ try {
   await serve(["pnpm", "exec", "vite", "preview", "--outDir", join(tmp, "web"), "--port", "4791", "--strictPort"], localBase);
   const browser = await chromium.launch();
   await screenshots(browser, localBase);
+  await hero(browser);
 
   if (withGif) {
     const syncBase = "http://localhost:4792";
