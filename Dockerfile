@@ -34,5 +34,5 @@ CMD ["bun", "index.js"]
 
 LABEL org.opencontainers.image.title="Rereads" \
       org.opencontainers.image.description="Rereads: daily review for Kindle, Boox and KOReader highlights, self-hosted" \
-      org.opencontainers.image.source="https://github.com/wjkba/boox-highlight-manager" \
+      org.opencontainers.image.source="https://github.com/wjkba/rereads" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
