@@ -10,7 +10,6 @@ import { cardClasses, errorTextClasses, metaTextClasses } from "@/components/ui/
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import type { ElementType } from "react";
-import { BiSolidFlame } from "react-icons/bi";
 
 /** Full-screen review: no tab bar, just a way back home, in one centred column. */
 function ReviewShell({
@@ -258,10 +257,7 @@ export default function DailyReviewPage({
           >
             <output aria-live="polite" className="grid gap-1">
               <span>You’ve completed your review for today.</span>
-              <span className={`flex items-center gap-1 ${metaTextClasses}`}>
-                <BiSolidFlame size={16} aria-hidden="true" />
-                Streak: {streak} {streak === 1 ? "day" : "days"}
-              </span>
+              <span className={`tabular-nums ${metaTextClasses}`}>{streak}-day streak</span>
               {toDeleteIds.length > 0 && (
                 <span className={metaTextClasses}>
                   Deleted {toDeleteIds.length} highlights
