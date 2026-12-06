@@ -32,7 +32,7 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD wget -qO- "http://127.0.0.1:${PORT}/healthz" || exit 1
 CMD ["bun", "index.js"]
 
-LABEL org.opencontainers.image.title="Highlights" \
-      org.opencontainers.image.description="Self-hosted manager for Onyx Boox and KOReader highlights" \
+LABEL org.opencontainers.image.title="Rereads" \
+      org.opencontainers.image.description="Rereads: daily review for Boox and KOReader highlights, self-hosted" \
       org.opencontainers.image.source="https://github.com/wjkba/boox-highlight-manager" \
       org.opencontainers.image.licenses="AGPL-3.0-only"

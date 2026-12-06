@@ -1,66 +1,105 @@
-# Onyx Boox Highlight Manager
+# Rereads
 
-A local-first highlight manager for Onyx Boox NeoReader and KOReader. Import, organize, review, and export your reading highlights without sending them to a server.
+[![CI](https://github.com/wjkba/boox-highlight-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/wjkba/boox-highlight-manager/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wjkba/boox-highlight-manager?include_prereleases)](https://github.com/wjkba/boox-highlight-manager/releases)
+[![License](https://img.shields.io/github/license/wjkba/boox-highlight-manager)](LICENSE)
 
-![Desktop](assets/preview.png)
+A self-hosted Readwise alternative for e-reader highlights. Import what you
+highlighted on a Boox or in KOReader, and Rereads brings a few passages back
+every day so you actually see them again.
 
-## Try it out
+<img alt="Home screen with the daily review and the newest highlights" src="assets/screenshots/desktop-home.png">
 
-Use the app in your browser: https://booxmanager.netlify.app/
+## What it does
 
-Your highlights are stored locally in your browser using IndexedDB. No account or cloud service is required.
+Export the annotations of a book from your Boox (NeoReader saves them as a
+text file) or from KOReader as JSON, and import the file. You check the title
+and author, and the highlights land under that book.
 
-## Self-hosting
+Every day the home screen offers a short review: five highlights you haven't
+seen for at least a week. Finishing it keeps your streak going. Both numbers
+can be changed in Settings, and books you'd rather not revisit can be left out.
 
-Want the same library on your phone, e-reader and desktop? Run your own server. It's one small Docker image with a SQLite database, and the app keeps working offline and syncs when it can reach the server.
+Besides that there are lists, stars, a Markdown export for each book and a
+full backup as a single JSON file.
+
+The interface is built around e-ink screens: black and white, no animations,
+44 px tap targets, and every screen is checked in the Boox browser. On a phone
+or computer it installs as an app, and there's a dark theme for screens that
+aren't e-ink.
+
+<p align="center">
+  <img alt="Daily review on a phone" src="assets/screenshots/mobile-review.png" width="30%">
+  <img alt="Home on a phone" src="assets/screenshots/mobile-home.png" width="30%">
+  <img alt="Books on a phone" src="assets/screenshots/mobile-books.png" width="30%">
+</p>
+
+## Two ways to use it
+
+### In your browser
+
+Open [booxmanager.netlify.app](https://booxmanager.netlify.app/) and import a
+file. There is no account and no server: the library lives in that browser's
+storage, so make a backup now and then.
+
+### On your own server
+
+For the same library on your e-reader, phone and computer, run the server:
 
 ```sh
 docker run -d --name highlights -p 8080:8080 -v highlights-data:/data \
   ghcr.io/wjkba/boox-highlight-manager:latest
 ```
 
-Then open http://localhost:8080. To bring your existing library over, export a backup from the browser version and restore it on your server.
+Open http://localhost:8080. Each device keeps a full copy of the library, so
+it works offline, and changes show up on your other devices within a second or
+two.
 
-Sign-in through your reverse proxy or an OpenID Connect provider (beta), backups and the full configuration are covered in [docs/self-hosting.md](docs/self-hosting.md). The browser-only app above is unchanged and never talks to a server.
+![A highlight added on a phone appears on the desktop a moment later](assets/sync.gif)
 
-## Features
+The image is about 110 MB (Bun and SQLite) and runs on amd64 and arm64, so a
+Raspberry Pi works. Sign-in goes through your reverse proxy, or OpenID Connect (beta).
+Setup, backups and moving your library over from the browser version are in
+[docs/self-hosting.md](docs/self-hosting.md).
 
-### 🗄️ Local-first storage
+## Status
 
-Your highlights stay in your browser. Export them to keep a backup or move them to another device, then import the backup whenever you need it.
-
-### 📥 Import from Onyx Boox or KOReader
-
-This is not limited to Onyx Boox devices. Import highlights from an Onyx Boox export or a KOReader JSON export, then confirm the book details before saving them.
-
-### 📤 Export highlights
-
-Export your highlights to a file for backups, sharing, or transferring your library to another device.
-
-### 📅 Daily review and lists
-
-Revisit highlights with daily review and organize them into custom lists.
-
+The app is at 0.x. The browser version has had real users for a while; the
+self-hosted server is new, and the sync protocol may still change before 1.0.
+Backups made by any version keep importing into newer ones.
 
 ## PRs and issues are welcome
 
-Contributions are welcome. Please open an [issue](https://github.com/wjkba/boox-highlight-manager/issues) to report a bug or suggest an improvement, or submit a [pull request](https://github.com/wjkba/boox-highlight-manager/pulls) with a proposed change.
+Contributions are welcome. Please open an
+[issue](https://github.com/wjkba/boox-highlight-manager/issues) to report a bug
+or suggest an improvement, or submit a
+[pull request](https://github.com/wjkba/boox-highlight-manager/pulls) with a
+proposed change.
 
 ## Development
 
-Requires Node.js 22+ and pnpm 11.
+Requires Node.js 22+, pnpm 11 and [Bun](https://bun.sh) 1.3+.
 
 ```sh
 pnpm install
-pnpm run dev
-pnpm run build
-pnpm run lint
+pnpm dev            # the browser version
+pnpm server         # sync server on :8080, data in server/data
+pnpm dev:server     # the self-hosted version, proxied to that server
+pnpm test
+pnpm lint
 ```
 
-The self-hosted server lives in `server/` and needs [Bun](https://bun.sh) 1.3+:
+The screenshots above come from a sample library of public-domain books
+(`scripts/sample-library.ts`). To retake them after a UI change:
 
 ```sh
-pnpm run server       # sync server on :8080, data in server/data
-pnpm run dev:server   # the app in self-hosted mode, proxied to that server
-pnpm run test         # server tests
+pnpm exec playwright install chromium   # once
+bun scripts/screenshots.ts --gif        # needs ffmpeg for the GIF
 ```
+
+## License
+
+[AGPL-3.0](LICENSE)
+
+Rereads was called Onyx Boox Highlight Manager until version 0.9. It is not
+affiliated with Onyx or BOOX.

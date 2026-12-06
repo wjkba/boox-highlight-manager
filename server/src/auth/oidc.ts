@@ -202,7 +202,7 @@ export function createOidcAuth(db: Database, options: OidcOptions): Auth {
     if (token) db.query("DELETE FROM sessions WHERE token_hash = ?").run(sha256(token));
     deleteCookie(c, SESSION_COOKIE, { path: "/" });
     // A plain redirect to the app would sign straight back in through the provider's own session.
-    return c.html(page("Signed out", `<p>You're signed out of Highlights.</p><p><a href="/auth/login">Sign in again</a></p>`));
+    return c.html(page("Signed out", `<p>You're signed out of Rereads.</p><p><a href="/auth/login">Sign in again</a></p>`));
   });
 
   return {

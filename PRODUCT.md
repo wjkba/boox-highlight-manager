@@ -37,12 +37,12 @@ Built around e-reader exports (Onyx Boox and KOReader JSON) and local-first owne
 
 ## Brand Commitments
 
-- Name: Onyx Boox Highlight Manager. The self-hosted image is published as `ghcr.io/wjkba/boox-highlight-manager`.
+- Name: Rereads (formerly Onyx Boox Highlight Manager). Not affiliated with Onyx or BOOX; device names appear only to say which exports are supported. The repo slug, the self-hosted image `ghcr.io/wjkba/boox-highlight-manager` and booxmanager.netlify.app keep the old name for now.
 - Open source; issues and pull requests are welcome.
 
 ## Evidence on Hand
 
-- Desktop screenshot: `assets/preview.png`.
+- Light-theme screenshots (desktop and phone) and a sync GIF in `assets/`, retaken with `scripts/screenshots.ts` on the public-domain sample library.
 - App icons in `public/`.
 - No testimonials, user counts or press exist; future work must not invent them.
 

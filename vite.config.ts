@@ -13,9 +13,9 @@ export default defineConfig({
       },
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
       manifest: {
-        name: "Highlight Manager",
-        short_name: "Highlights",
-        description: "Manage your boox highlights",
+        name: "Rereads",
+        short_name: "Rereads",
+        description: "Your e-reader highlights, back every day",
         icons: [
           {
             src: "web-app-manifest-192x192.png",
