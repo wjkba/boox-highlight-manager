@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import SidebarMenu from "@/components/layout/sidebar-menu";
 import BottomTabBar from "@/components/layout/bottom-tab-bar";
 import { SignedOutBanner } from "@/components/layout/sync-status";
+import { MovedBanner } from "@/components/layout/moved-banner";
 
 function ContentFallback() {
   return (
@@ -23,6 +24,7 @@ export const Layout = () => {
         <main className="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] pt-6 lg:flex lg:gap-[32px] lg:pb-0 lg:pt-0">
           <SidebarMenu />
           <div className="lg:w-full lg:py-8">
+            <MovedBanner />
             <SignedOutBanner />
             <Suspense fallback={<ContentFallback />}>
               <Outlet />
