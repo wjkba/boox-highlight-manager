@@ -1,5 +1,6 @@
 import type { NewHighlight } from "@/lib/store";
 import type { ParsedBook } from "../types";
+import { cleanText, UNKNOWN_DATE } from "../text";
 
 type KoReaderEntry = { text?: unknown; time?: unknown };
 type KoReaderDocument = {
@@ -7,8 +8,6 @@ type KoReaderDocument = {
   title?: unknown;
   author?: unknown;
 };
-
-const cleanText = (text: string) => text.replace(/\n/g, " ").replace(/\xa0/g, " ").trim();
 
 function filenameMetadata(fileName = "") {
   const name = fileName.split(/[\\/]/).pop()?.replace(/\.json$/i, "") ?? "";
@@ -20,12 +19,11 @@ function filenameMetadata(fileName = "") {
 }
 
 function dateFromSeconds(value: unknown): string {
-  // KOReader stores Unix seconds. An absent/bad timestamp is retained as the
-  // Unix epoch rather than making an otherwise valid export unusable.
+  // KOReader stores Unix seconds.
   const seconds = typeof value === "number" ? value : Number(value);
-  if (!Number.isFinite(seconds)) return new Date(0).toISOString();
+  if (!Number.isFinite(seconds)) return UNKNOWN_DATE;
   const date = new Date(seconds * 1000);
-  return Number.isNaN(date.getTime()) ? new Date(0).toISOString() : date.toISOString();
+  return Number.isNaN(date.getTime()) ? UNKNOWN_DATE : date.toISOString();
 }
 
 export function parseKoreaderText(content: string, fileName?: string): ParsedBook {
@@ -50,8 +48,4 @@ export function parseKoreaderText(content: string, fileName?: string): ParsedBoo
     highlights.push({ quote, date: dateFromSeconds(entry.time), starred: false, lastReviewed: null });
   }
   return { bookTitle, bookAuthor, highlights };
-}
-
-export function parseKoreaderFile(file: File): Promise<ParsedBook> {
-  return file.text().then((content) => parseKoreaderText(content, file.name));
 }

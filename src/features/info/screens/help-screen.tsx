@@ -1,38 +1,40 @@
+import type { ReactNode } from "react";
 import Page from "@/components/ui/page";
+import { sectionTitleClasses } from "@/components/ui/styles";
+
+function Steps({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-3">
+      <h2 className={sectionTitleClasses}>{title}</h2>
+      <ol className="grid list-decimal gap-3 pl-5">{children}</ol>
+    </section>
+  );
+}
 
 export default function HelpPage() {
   return (
-    <Page title="Export annotations from Boox" width="narrow">
-      <ol className="grid list-decimal gap-3 pl-5">
-        <li>
-          Open the Book: Start by opening the book or document from
-          which you want to export annotations.
-        </li>
-        <li>
-          Access the Table of Contents (TOC): Tap on the screen to bring
-          up the menu options. Navigate to the Table of Contents (TOC)
-          and tap on it to view the book's sections and features.
-        </li>
-        <li>
-          Go to Annotations: In the TOC menu, locate and select the
-          "Annotations" option to display all annotations you’ve made in
-          the document.
-        </li>
-        <li>
-          Select All Annotations: Once you’re in the Annotations
-          section, tap on "Select All" to highlight all of your
-          annotations.
-        </li>
-        <li>
-          Export Annotations: After selecting all annotations, choose
-          the "Export" option. This will save your annotations as a TXT
-          file.
-        </li>
-        <li>
-          Import the TXT File: You now have a TXT file containing your
-          annotations, which you can import here for further use.
-        </li>
-              </ol>
+    <Page title="Get your highlights" description="Where each e-reader keeps the file to import." width="narrow">
+      <div className="grid gap-10">
+        <Steps title="Kindle">
+          <li>Connect your Kindle to a computer with a USB cable.</li>
+          <li>Open the Kindle drive, then the documents folder.</li>
+          <li>
+            Import My Clippings.txt. It holds the highlights from every book on the Kindle, and you choose which
+            books to bring in. Importing the same file again later only adds what's new.
+          </li>
+        </Steps>
+        <Steps title="Boox">
+          <li>Open the book and tap the screen to bring up the menu.</li>
+          <li>Open the table of contents, then Annotations.</li>
+          <li>Tap Select All, then Export. Boox saves the annotations as a TXT file.</li>
+          <li>Import that file. Each file holds one book.</li>
+        </Steps>
+        <Steps title="KOReader">
+          <li>Open the book, then the tools menu (the wrench), and choose Export highlights.</li>
+          <li>Turn on JSON among the export formats, then export the notes of this book.</li>
+          <li>Import the JSON file. Each file holds one book.</li>
+        </Steps>
+      </div>
     </Page>
   );
 }

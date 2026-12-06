@@ -92,7 +92,7 @@ export default function SidebarMenu() {
         to="/home"
         className="mb-6 block px-2 font-robotoSlab text-xl font-bold leading-8"
       >
-        Highlights
+        Eink Highlights
       </Link>
       <SyncStatusText className="-mt-5 mb-6 px-2" />
       <ul>

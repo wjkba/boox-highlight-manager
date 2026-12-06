@@ -23,11 +23,11 @@ function sourceLine(books: Record<number, Book> | undefined, bookId: number) {
 
 export default function Home({
   ImportDatabaseComponent,
-  UploadBooxComponent,
+  ImportHighlightsComponent,
   reviewStatus,
 }: {
   ImportDatabaseComponent: ElementType;
-  UploadBooxComponent: ElementType;
+  ImportHighlightsComponent: ElementType;
   /** Undefined while loading. */
   reviewStatus: { completedToday: boolean; streak: number } | undefined;
 }) {
@@ -119,7 +119,7 @@ export default function Home({
       width="narrow"
     >
       <div className="grid gap-10">
-        <UploadBooxComponent />
+        <ImportHighlightsComponent />
         <section className={sectionDividerClasses}>
           <ImportDatabaseComponent />
         </section>
