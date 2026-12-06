@@ -1,16 +1,19 @@
-export type { ParsedBook, SourceParser } from "./types";
-export { parseBooxFile, parseBooxText } from "./boox";
-export { parseKoreaderFile, parseKoreaderText } from "./koreader";
+import { parseBooxText } from "./boox";
+import { parseKindleClippings } from "./kindle";
+import { parseKoreaderText } from "./koreader";
+import type { ImportSource, ImportSourceId, ParsedBook } from "./types";
 
-import type { SourceParser } from "./types";
-import { parseBooxFile, parseBooxText } from "./boox";
-import { parseKoreaderFile, parseKoreaderText } from "./koreader";
+export type { ImportSource, ImportSourceId, ParsedBook, ParsedExport } from "./types";
 
-/** Registry intentionally contains parsing only; UI can choose how to present it. */
-export const importSources: readonly SourceParser[] = [
-  { id: "boox", label: "Onyx Boox", extensions: [".txt"], parseText: parseBooxText, parseFile: parseBooxFile },
-  { id: "koreader", label: "KOReader", extensions: [".json"], parseText: parseKoreaderText, parseFile: parseKoreaderFile },
-];
+const oneBook = (book: ParsedBook) => ({ books: [book], skippedNotes: 0 });
 
-export const booxSource: SourceParser = importSources[0];
-export const koreaderSource: SourceParser = importSources[1];
+/** Parsing only; how each source is described and picked is up to the UI. */
+export const importSources: Record<ImportSourceId, ImportSource> = {
+  kindle: { id: "kindle", accept: ".txt,text/plain", parse: parseKindleClippings },
+  boox: { id: "boox", accept: ".txt,text/plain", parse: (content) => oneBook(parseBooxText(content)) },
+  koreader: {
+    id: "koreader",
+    accept: ".json,application/json",
+    parse: (content, fileName) => oneBook(parseKoreaderText(content, fileName)),
+  },
+};

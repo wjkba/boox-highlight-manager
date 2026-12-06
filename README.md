@@ -5,16 +5,18 @@
 [![License](https://img.shields.io/github/license/wjkba/boox-highlight-manager)](LICENSE)
 
 A self-hosted Readwise alternative for e-reader highlights. Import what you
-highlighted on a Boox or in KOReader, and Rereads brings a few passages back
-every day so you actually see them again.
+highlighted on a Kindle, a Boox or in KOReader, and Rereads brings a few
+passages back every day so you actually see them again.
 
 <img alt="Home screen with the daily review and the newest highlights" src="assets/screenshots/desktop-home.png">
 
 ## What it does
 
-Export the annotations of a book from your Boox (NeoReader saves them as a
-text file) or from KOReader as JSON, and import the file. You check the title
-and author, and the highlights land under that book.
+Copy My Clippings.txt off your Kindle, export a book's annotations from your
+Boox (NeoReader saves them as a text file) or from KOReader as JSON, and import
+the file. You check the titles and authors, and the highlights land under their
+books. The Kindle file holds every book, so you pick which ones to bring in,
+and importing it again later only adds what's new.
 
 Every day the home screen offers a short review: five highlights you haven't
 seen for at least a week. Finishing it keeps your streak going. Both numbers
