@@ -37,7 +37,7 @@ Built around e-reader exports (Kindle My Clippings.txt, Onyx Boox TXT and KORead
 
 ## Brand Commitments
 
-- Name: Rereads (formerly Onyx Boox Highlight Manager). Not affiliated with Onyx or BOOX; device names appear only to say which exports are supported. The repo is wjkba/rereads and the image `ghcr.io/wjkba/rereads`; until 1.0 the image is also published under the old `ghcr.io/wjkba/boox-highlight-manager` so existing installs keep updating. booxmanager.netlify.app stays up as a frozen build (branch `booxmanager-sunset`) that asks people to carry a backup to rereads.netlify.app, because its data is tied to that origin.
+- Name: Rereads (formerly Onyx Boox Highlight Manager). Not affiliated with Onyx or BOOX; device names appear only to say which exports are supported. The repo is wjkba/rereads and the image `ghcr.io/wjkba/rereads`. booxmanager.netlify.app stays up as a frozen build (branch `booxmanager-sunset`) that asks people to carry a backup to rereads.netlify.app, because its data is tied to that origin.
 - Open source; issues and pull requests are welcome.
 
 ## Evidence on Hand
