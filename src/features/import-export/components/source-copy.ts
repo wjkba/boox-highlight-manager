@@ -10,8 +10,15 @@ type SourceCopy = {
   fileName: string;
 };
 
-/** How each import source is described. Listed in the order the picker shows them. */
+/** How each import source is described. Listed in the order the picker shows them; the first is the default. */
 export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
+  boox: {
+    option: "Boox annotations (TXT)",
+    title: "Boox annotations",
+    description: "The TXT file Boox exports from a book's annotations.",
+    fileLabel: "Annotations file (.txt)",
+    fileName: "a Boox annotations TXT export",
+  },
   kindle: {
     option: "Kindle clippings (TXT)",
     title: "Kindle clippings",
@@ -19,13 +26,6 @@ export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
       "My Clippings.txt from the documents folder on your Kindle. It holds every book, and you choose which to import.",
     fileLabel: "Clippings file (.txt)",
     fileName: "a Kindle My Clippings.txt file",
-  },
-  boox: {
-    option: "Boox annotations (TXT)",
-    title: "Boox annotations",
-    description: "The TXT file Boox exports from a book's annotations.",
-    fileLabel: "Annotations file (.txt)",
-    fileName: "a Boox annotations TXT export",
   },
   koreader: {
     option: "KOReader highlights (JSON)",

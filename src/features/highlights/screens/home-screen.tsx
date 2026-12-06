@@ -1,5 +1,4 @@
 import { useHighlightBooks, useRecentHighlights } from "../hooks";
-import { BiSolidFlame } from "react-icons/bi";
 import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import {
@@ -55,11 +54,8 @@ export default function Home({
                   Daily review
                 </h2>
                 {streakCount > 0 && (
-                  <p
-                    className={`flex items-center gap-1 tabular-nums ${metaTextClasses}`}
-                  >
-                    <BiSolidFlame size={16} aria-hidden="true" />
-                    {streakCount} {streakCount === 1 ? "day" : "days"} streak
+                  <p className={`tabular-nums ${metaTextClasses}`}>
+                    {streakCount}-day streak
                   </p>
                 )}
               </div>
