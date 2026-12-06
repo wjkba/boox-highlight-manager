@@ -2,10 +2,12 @@ import type { Book } from "@/lib/store";
 import type { MouseEvent } from "react";
 import { BiDotsVerticalRounded, BiSolidStar, BiStar } from "react-icons/bi";
 import {
+  cardClasses,
   iconButtonClasses,
   menuClasses,
   menuItemClasses,
   metaTextClasses,
+  readingQuoteClasses,
 } from "@/components/ui/styles";
 
 type DailyReviewCardProps = {
@@ -35,14 +37,14 @@ export default function DailyReviewCard({
   }
 
   return (
-    // Not a card: the review is a reading space, so the quote sits on the page itself.
-    <article className="pt-2 sm:pt-4">
-      <blockquote className="max-w-prose text-pretty font-literata text-xl leading-relaxed sm:text-2xl">
+    <article className={`${cardClasses} px-4 pt-5 sm:px-6 sm:pt-6`}>
+      <blockquote className={`text-pretty font-literata ${readingQuoteClasses(text)}`}>
         {text}
       </blockquote>
 
-      {/* Source on the left, actions on the right, so the quote keeps the full width. */}
-      <div className="-mr-3 mt-6 flex items-center gap-3">
+      {/* Source under the quote as on every highlight card; the actions sit
+          beside it so the quote keeps the card's full width. */}
+      <div className="-mr-3 mt-3 flex items-center gap-3 pb-1 sm:-mr-4">
         <p className={`min-w-0 flex-1 break-words ${metaTextClasses}`}>
           <cite className="not-italic">
             {book

@@ -46,3 +46,16 @@ export const menuItemClasses = `flex min-h-11 w-full items-center gap-2 rounded-
 
 /** Icon-only button (card options, star). */
 export const iconButtonClasses = `grid size-11 shrink-0 place-items-center rounded-sm text-neutral-700 dark:text-neutral-300 ${pressedClasses}`;
+
+/**
+ * Quote size on reading screens (daily review, single highlight). Long quotes stay
+ * at body size so they read like a book page; a one-sentence quote gets one step
+ * larger so it does not look lost. Line height rides on each size (`/[1.7]`)
+ * because Tailwind's `sm:text-lg` carries its own and would override `leading-*`.
+ * In a 600px column this keeps long quotes near 60 characters a line.
+ */
+export function readingQuoteClasses(text: string) {
+  return text.length <= 160
+    ? "text-lg/[1.6] sm:text-xl/[1.6]"
+    : "text-[1.0625rem]/[1.7] sm:text-lg/[1.7]";
+}
