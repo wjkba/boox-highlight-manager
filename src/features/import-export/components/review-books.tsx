@@ -15,6 +15,8 @@ export type DraftBook = ParsedBook & { include: boolean };
 type ReviewBooksProps = {
   drafts: DraftBook[];
   skippedNotes: number;
+  /** Chosen files with no highlights in them. */
+  unreadable: string[];
   busy: boolean;
   error: string | null;
   onChange: (index: number, changes: Partial<DraftBook>) => void;
@@ -85,7 +87,7 @@ function BookRow({ draft, index, onChange }: BookProps) {
 }
 
 /** Title and author check before saving. A file with many books gets a checkbox per book. */
-export default function ReviewBooks({ drafts, skippedNotes, busy, error, onChange, onSave, onCancel }: ReviewBooksProps) {
+export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, error, onChange, onSave, onCancel }: ReviewBooksProps) {
   const isSingle = drafts.length === 1;
   const chosen = drafts.filter((draft) => draft.include);
   const highlightCount = drafts.reduce((sum, draft) => sum + draft.highlights.length, 0);
@@ -107,6 +109,12 @@ export default function ReviewBooks({ drafts, skippedNotes, busy, error, onChang
           {isSingle ? "" : ` in ${drafts.length} books`}.
           {skippedNotes > 0 && ` ${plural(skippedNotes, "note")} left out: only highlights are imported.`}
         </p>
+        {unreadable.length > 0 && (
+          <p className={metaTextClasses}>
+            No highlights found in {unreadable.length === 1 ? "this file" : "these files"}, so{" "}
+            {unreadable.length === 1 ? "it was" : "they were"} skipped: {unreadable.join(", ")}.
+          </p>
+        )}
       </div>
 
       {isSingle ? (
@@ -134,7 +142,7 @@ export default function ReviewBooks({ drafts, skippedNotes, busy, error, onChang
           disabled={busy || chosen.length === 0}
           text={busy ? "Saving…" : saveLabel}
         />
-        <Button variant="ghost" onClick={onCancel} disabled={busy} text="Choose another file" />
+        <Button variant="ghost" onClick={onCancel} disabled={busy} text="Choose other files" />
       </div>
     </form>
   );

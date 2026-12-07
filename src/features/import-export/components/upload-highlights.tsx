@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Button from "@/components/ui/button";
 import { errorTextClasses, labelClasses, metaTextClasses, sectionTitleClasses } from "@/components/ui/styles";
 import { importHighlights } from "../api";
-import type { ImportSource } from "../sources";
+import { combineExports, type ImportSource } from "../sources";
 import ReviewBooks, { type DraftBook } from "./review-books";
 import { SOURCE_COPY } from "./source-copy";
 
@@ -12,35 +12,41 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 type Step =
   | { name: "pick" }
-  | { name: "review"; drafts: DraftBook[]; skippedNotes: number }
+  | { name: "review"; drafts: DraftBook[]; skippedNotes: number; unreadable: string[] }
   | { name: "done"; books: number; skippedDuplicates: boolean };
 
 const errorMessage = (reason: unknown, fallback: string) => (reason instanceof Error ? reason.message : fallback);
 
-/** Pick an export file, check the books it holds, save them. */
+/** Pick one or more export files, check the books they hold, save them. */
 export default function UploadHighlights({ source }: { source: ImportSource }) {
   const copy = SOURCE_COPY[source.id];
   const [step, setStep] = useState<Step>({ name: "pick" });
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
   function startOver() {
-    setFile(null);
+    setFiles([]);
     setError(null);
     setStep({ name: "pick" });
   }
 
-  async function readFile() {
+  async function readFiles() {
     setError(null);
-    if (!file) return setError("Choose a file first.");
-    if (file.size > MAX_FILE_SIZE) return setError("This file is larger than 20 MB.");
+    if (files.length === 0) return setError("Choose a file first.");
+    const tooLarge = files.find((file) => file.size > MAX_FILE_SIZE);
+    if (tooLarge) return setError(`${tooLarge.name} is larger than 20 MB.`);
     setBusy(true);
     try {
-      const { books, skippedNotes } = source.parse(await file.text(), file.name);
-      if (books.length === 0) throw new Error(`No highlights found. Check that this is ${copy.fileName}.`);
-      setStep({ name: "review", drafts: books.map((book) => ({ ...book, include: true })), skippedNotes });
+      const contents = await Promise.all(files.map(async (file) => ({ name: file.name, content: await file.text() })));
+      const { books, skippedNotes, unreadable } = combineExports(source, contents);
+      if (books.length === 0) {
+        // For a single file, the parser's own error says what's wrong with it.
+        if (contents.length === 1) source.parse(contents[0].content, contents[0].name);
+        throw new Error(`No highlights found. Check that ${files.length === 1 ? "this is" : "these are"} ${copy.fileName}.`);
+      }
+      setStep({ name: "review", drafts: books.map((book) => ({ ...book, include: true })), skippedNotes, unreadable });
     } catch (reason) {
       setError(errorMessage(reason, "Could not read this file."));
     } finally {
@@ -75,6 +81,7 @@ export default function UploadHighlights({ source }: { source: ImportSource }) {
       <ReviewBooks
         drafts={drafts}
         skippedNotes={step.skippedNotes}
+        unreadable={step.unreadable}
         busy={busy}
         error={error}
         onChange={(index, changes) =>
@@ -115,7 +122,7 @@ export default function UploadHighlights({ source }: { source: ImportSource }) {
       className="grid gap-4"
       onSubmit={(event) => {
         event.preventDefault();
-        void readFile();
+        void readFiles();
       }}
     >
       <div>
@@ -136,14 +143,15 @@ export default function UploadHighlights({ source }: { source: ImportSource }) {
           className="w-full"
           type="file"
           accept={source.accept}
+          multiple
           onChange={(event) => {
-            setFile(event.target.files?.[0] ?? null);
+            setFiles(Array.from(event.target.files ?? []));
             setError(null);
           }}
         />
       </div>
       {error && <p className={errorTextClasses} role="alert">{error}</p>}
-      <Button type="submit" text={busy ? "Reading file…" : "Upload"} disabled={busy} className="w-full" />
+      <Button type="submit" text={busy ? "Reading…" : "Upload"} disabled={busy} className="w-full" />
     </form>
   );
 }
