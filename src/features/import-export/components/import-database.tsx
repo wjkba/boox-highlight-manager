@@ -1,3 +1,4 @@
+import { forgetSampleLibrary } from "@/lib/sample";
 import { replaceDatabaseFromJson } from "../api";
 import React, { useState } from "react";
 import Button from "@/components/ui/button";
@@ -37,6 +38,7 @@ export default function ImportDatabase() {
     try {
       const json = await file.text();
       await replaceDatabaseFromJson(json);
+      forgetSampleLibrary();
       setSuccessMessage("Database replaced successfully. Your imported highlights are ready.");
     } catch (error) {
       setErrorMessage(error instanceof Error

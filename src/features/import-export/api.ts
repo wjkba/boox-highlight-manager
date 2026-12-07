@@ -7,5 +7,6 @@ export const getBookHighlightsForExport = async (bookTitle: string) => {
   return book ? store.getHighlightsForBook(book.id) : [];
 };
 export const importHighlights = store.importHighlights;
+export const countHighlights = async () => (await store.getHighlights("dateAdded", "desc")).length;
 export const exportDatabaseJson = () => store.exportJson();
 export const replaceDatabaseFromJson = (json: string) => store.replaceFromJson(json);

@@ -3,7 +3,7 @@ import Select from "@/components/ui/select";
 import { labelClasses } from "@/components/ui/styles";
 import { importSources, type ImportSourceId } from "../sources";
 import { SOURCE_COPY } from "./source-copy";
-import UploadHighlights from "./upload-highlights";
+import UploadHighlights, { type FirstRun } from "./upload-highlights";
 
 const SOURCE_IDS = Object.keys(SOURCE_COPY) as ImportSourceId[];
 const STORAGE_KEY = "importSource";
@@ -18,7 +18,7 @@ function rememberedSource(): ImportSourceId {
 }
 
 /** Source picker and upload form. Remembers the last source picked on this device. */
-export default function ImportHighlights() {
+export default function ImportHighlights({ firstRun }: { firstRun?: FirstRun }) {
   const [sourceId, setSourceId] = useState(rememberedSource);
 
   function pick(id: ImportSourceId) {
@@ -44,7 +44,7 @@ export default function ImportHighlights() {
           ))}
         </Select>
       </div>
-      <UploadHighlights key={sourceId} source={importSources[sourceId]} />
+      <UploadHighlights key={sourceId} source={importSources[sourceId]} firstRun={firstRun} />
     </section>
   );
 }

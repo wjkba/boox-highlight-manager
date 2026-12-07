@@ -2,6 +2,7 @@ import { parse } from "date-fns";
 import type { ParsedBook } from "../types";
 import type { NewHighlight } from "@/lib/store";
 import { cleanText } from "../text";
+import { tidyBooxAuthor, tidyBooxTitle } from "./title";
 
 const HIGHLIGHT_BREAK = "-------------------";
 
@@ -11,10 +12,8 @@ function extractBookInfo(firstLine: string) {
   if (titleStart < 0 || titleEnd < titleStart) {
     throw new Error("Invalid Boox annotations header.");
   }
-  return {
-    bookTitle: cleanText(firstLine.slice(titleStart + 2, titleEnd)),
-    bookAuthor: cleanText(firstLine.slice(titleEnd + 2)),
-  };
+  const bookAuthor = tidyBooxAuthor(cleanText(firstLine.slice(titleEnd + 2)));
+  return { bookTitle: tidyBooxTitle(cleanText(firstLine.slice(titleStart + 2, titleEnd)), bookAuthor), bookAuthor };
 }
 
 function getQuoteDateISO(lines: string[], start: number): string {
