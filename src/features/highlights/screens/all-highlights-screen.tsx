@@ -3,13 +3,14 @@ import HighlightsList from "../components/highlights-list";
 import SearchBar from "../components/search-bar";
 import SortOptions from "../components/sort-options";
 import Button from "@/components/ui/button";
+import EmptyState from "@/components/ui/empty-state";
 import Page from "@/components/ui/page";
 import { useEffect, useState } from "react";
-import type { ElementType } from "react";
-import { ScrollRestoration } from "react-router-dom";
+import { ScrollRestoration, useNavigate } from "react-router-dom";
 import { type Highlight } from "@/lib/store";
 
-export default function AllHighlightsPage({ ImportHighlightsComponent }: { ImportHighlightsComponent: ElementType }) {
+export default function AllHighlightsPage() {
+  const navigate = useNavigate();
   const [sortOption, setSortOption] = useState("dateHighlighted");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
 
@@ -41,8 +42,13 @@ export default function AllHighlightsPage({ ImportHighlightsComponent }: { Impor
 
   if (allHighlights && allHighlights.length <= 0) {
     return (
-      <Page title="Highlights" width="narrow">
-        <ImportHighlightsComponent />
+      <Page title="Highlights">
+        <EmptyState
+          title="No highlights yet"
+          action={<Button text="Import highlights" onClick={() => navigate("/import")} />}
+        >
+          Highlights appear here once you import them from Boox, Kindle or KOReader.
+        </EmptyState>
       </Page>
     );
   }

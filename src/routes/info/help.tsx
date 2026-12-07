@@ -1,1 +1,1 @@
-export { HelpScreen as default } from "@/features/info";
+export { HelpScreen as default } from "@/features/import-export";

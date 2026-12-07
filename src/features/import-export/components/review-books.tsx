@@ -14,6 +14,8 @@ export type DraftBook = ParsedBook & { include: boolean };
 
 type ReviewBooksProps = {
   drafts: DraftBook[];
+  /** Files the books came from. */
+  files: number;
   skippedNotes: number;
   /** Chosen files with no highlights in them. */
   unreadable: string[];
@@ -28,7 +30,7 @@ type ReviewBooksProps = {
 
 type BookProps = { draft: DraftBook; index: number } & Pick<ReviewBooksProps, "onChange">;
 
-const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count: number, word: string) => `${count.toLocaleString("en")} ${word}${count === 1 ? "" : "s"}`;
 
 function BookFields({ draft, index, onChange }: BookProps) {
   return (
@@ -55,17 +57,19 @@ function BookFields({ draft, index, onChange }: BookProps) {
   );
 }
 
-/** One book of a many-book file: a checkbox row, with the fields behind Edit. */
+const checkboxClasses = "size-5 shrink-0 accent-neutral-900 dark:accent-neutral-100";
+
+/** One book of a many-book import: a checkbox row, with the fields behind Edit. */
 function BookRow({ draft, index, onChange }: BookProps) {
   const [editing, setEditing] = useState(false);
   const details = [draft.bookAuthor, plural(draft.highlights.length, "highlight")].filter(Boolean).join(" · ");
   return (
-    <li className={`${cardClasses} grid gap-3 p-3`}>
+    <li className="grid gap-3 px-3 py-1">
       <div className="flex items-center gap-3">
         <label className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
           <input
             type="checkbox"
-            className="size-5 shrink-0 accent-neutral-900 dark:accent-neutral-100"
+            className={checkboxClasses}
             checked={draft.include}
             onChange={(event) => onChange(index, { include: event.target.checked })}
           />
@@ -83,18 +87,28 @@ function BookRow({ draft, index, onChange }: BookProps) {
           onClick={() => setEditing(!editing)}
         />
       </div>
-      {editing && <BookFields draft={draft} index={index} onChange={onChange} />}
+      {editing && (
+        <div className="pb-3">
+          <BookFields draft={draft} index={index} onChange={onChange} />
+        </div>
+      )}
     </li>
   );
 }
 
 /** Title and author check before saving. A file with many books gets a checkbox per book. */
-export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, progress, error, onChange, onSave, onCancel }: ReviewBooksProps) {
+// From this many books on, the save button is also above the list.
+const LONG_LIST = 8;
+
+export default function ReviewBooks({ drafts, files, skippedNotes, unreadable, busy, progress, error, onChange, onSave, onCancel }: ReviewBooksProps) {
   const isSingle = drafts.length === 1;
   const chosen = drafts.filter((draft) => draft.include);
   const highlightCount = drafts.reduce((sum, draft) => sum + draft.highlights.length, 0);
   const allChosen = chosen.length === drafts.length;
   const saveLabel = isSingle ? "Save highlights" : `Save ${plural(chosen.length, "book")}`;
+  const saveButton = (
+    <Button type="submit" disabled={busy || chosen.length === 0} text={busy ? "Saving…" : saveLabel} className="border-2" />
+  );
 
   return (
     <form
@@ -108,7 +122,8 @@ export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, pr
         <h2 className={sectionTitleClasses}>Check before saving</h2>
         <p className={metaTextClasses}>
           Found {plural(highlightCount, "highlight")}
-          {isSingle ? "" : ` in ${drafts.length} books`}.
+          {isSingle ? "" : ` in ${drafts.length} books`}
+          {files > 1 ? ` from ${files} files` : ""}.
           {skippedNotes > 0 && ` ${plural(skippedNotes, "note")} left out: only highlights are imported.`}
         </p>
         {unreadable.length > 0 && (
@@ -123,28 +138,33 @@ export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, pr
         <BookFields draft={drafts[0]} index={0} onChange={onChange} />
       ) : (
         <>
-          <Button
-            variant="ghost"
-            className="justify-self-start"
-            text={allChosen ? "Select none" : "Select all"}
-            onClick={() => drafts.forEach((_, index) => onChange(index, { include: !allChosen }))}
-          />
-          <ul className="grid gap-3">
-            {drafts.map((draft, index) => (
-              <BookRow key={index} draft={draft} index={index} onChange={onChange} />
-            ))}
-          </ul>
+          {drafts.length >= LONG_LIST && saveButton}
+          <div className={cardClasses}>
+            <label className="flex min-h-12 items-center gap-3 border-b border-stone-400 px-3 font-medium dark:border-stone-500">
+              <input
+                type="checkbox"
+                className={checkboxClasses}
+                checked={allChosen}
+                ref={(input) => {
+                  if (input) input.indeterminate = chosen.length > 0 && !allChosen;
+                }}
+                onChange={() => drafts.forEach((_, index) => onChange(index, { include: !allChosen }))}
+              />
+              All books
+            </label>
+            <ul className="divide-y divide-stone-300 dark:divide-stone-600">
+              {drafts.map((draft, index) => (
+                <BookRow key={index} draft={draft} index={index} onChange={onChange} />
+              ))}
+            </ul>
+          </div>
         </>
       )}
 
       {error && <p className={errorTextClasses} role="alert">{error}</p>}
       {progress && <output className={`block ${metaTextClasses}`}>{progress}</output>}
       <div className="grid gap-2 sm:grid-cols-2">
-        <Button
-          type="submit"
-          disabled={busy || chosen.length === 0}
-          text={busy ? "Saving…" : saveLabel}
-        />
+        {saveButton}
         <Button variant="ghost" onClick={onCancel} disabled={busy} text="Choose other files" />
       </div>
     </form>

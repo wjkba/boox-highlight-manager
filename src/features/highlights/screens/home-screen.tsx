@@ -8,6 +8,7 @@ import {
   pressableCardClasses,
   sectionDividerClasses,
   sectionTitleClasses,
+  summaryLinkClasses,
 } from "@/components/ui/styles";
 import { useState, type ElementType } from "react";
 import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
@@ -106,7 +107,7 @@ function SampleBanner({ onRemoved }: { onRemoved: () => void }) {
 const WELCOME_STEPS = [
   <>
     Export highlights from your e-reader.{" "}
-    <Link to="/help" className="underline">
+    <Link to="/help" state={{ back: { to: "/", label: "Welcome" } }} className="underline">
       How to export
     </Link>
   </>,
@@ -133,6 +134,8 @@ export default function Home({
   const streakCount = reviewStatus?.streak ?? 0;
   // Keeps the welcome form up while the first import saves, book by book.
   const [importing, setImporting] = useState(false);
+  // The welcome text sits next to the file button only, not the book list after it.
+  const [importStep, setImportStep] = useState("pick");
   const [sampleLoaded, setSampleLoaded] = useState(isSampleLoaded);
 
   // Avoid flashing the welcome screen while the database is still loading.
@@ -152,7 +155,7 @@ export default function Home({
                 <h2 id="home-review" className={sectionTitleClasses}>
                   Daily review
                 </h2>
-                {streakCount > 0 && (
+                {streakCount > 1 && (
                   <p className={`tabular-nums ${metaTextClasses}`}>
                     {streakCount}-day streak
                   </p>
@@ -187,7 +190,7 @@ export default function Home({
             </div>
             <ul className="grid gap-2 sm:grid-cols-3">
               {highlights.map((highlight) => (
-                <li key={highlight.id}>
+                <li key={highlight.id} className="min-w-0">
                   <Link
                     to={`/highlight/${highlight.id}`}
                     className={`${cardClasses} flex h-full flex-col p-4 lg:px-5 ${pressableCardClasses}`}
@@ -207,37 +210,57 @@ export default function Home({
       </Page>
     );
 
+  const intro = importStep === "pick" && !importing;
   return (
     <Page
       title="Welcome"
-      description="Get back the passages you highlighted, a few each day, instead of leaving them in your e-reader. Everything stays on this device."
+      description={
+        intro &&
+        "Get back the passages you highlighted, a few each day, instead of leaving them in your e-reader. Everything stays on this device."
+      }
       width="narrow"
     >
       <div className="grid gap-10">
-        <ol className="grid gap-3">
-          {WELCOME_STEPS.map((step, index) => (
-            <li key={index} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className={`grid size-7 shrink-0 place-items-center tabular-nums ${cardClasses} text-sm font-medium`}
-              >
-                {index + 1}
-              </span>
-              <span className="pt-0.5">{step}</span>
-            </li>
-          ))}
-        </ol>
+        {intro && (
+          <ol className="grid gap-3">
+            {WELCOME_STEPS.map((step, index) => (
+              <li key={index} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className={`grid size-7 shrink-0 place-items-center tabular-nums ${cardClasses} text-sm font-medium`}
+                >
+                  {index + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
+        )}
         <ImportHighlightsComponent
-          firstRun={{ onSaving: () => setImporting(true), onClose: () => setImporting(false) }}
+          firstRun={{
+            onStep: setImportStep,
+            onSaving: () => setImporting(true),
+            onClose: () => {
+              setImporting(false);
+              setImportStep("pick");
+            },
+          }}
         />
-        {canTrySample && !importing && (
+        {intro && canTrySample && (
           <div className={sectionDividerClasses}>
             <TrySample onLoaded={() => setSampleLoaded(true)} />
           </div>
         )}
-        <section className={sectionDividerClasses}>
-          <ImportDatabaseComponent />
-        </section>
+        {intro && (
+          <details className={sectionDividerClasses}>
+            <summary className={summaryLinkClasses}>
+              Have a backup? Restore it
+            </summary>
+            <div className="pt-4">
+              <ImportDatabaseComponent />
+            </div>
+          </details>
+        )}
       </div>
     </Page>
   );

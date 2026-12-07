@@ -110,8 +110,7 @@ async function screenshots(browser: Browser, base: string) {
     await page.goto(`${base}/import`);
     await page.selectOption("#import-source", "kindle");
     await page.setInputFiles("#import-file", clippingsFile);
-    await page.getByRole("button", { name: "Upload" }).click();
-    await page.getByRole("button", { name: /^Save \d+ books$/ }).waitFor();
+    await page.getByRole("button", { name: /^Save \d+ books$/ }).first().waitFor();
   };
   const devices = [
     ["desktop", DESKTOP, { home }],

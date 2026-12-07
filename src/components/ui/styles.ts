@@ -24,6 +24,9 @@ export const sectionDividerClasses =
 export const fieldClasses =
   "min-h-11 w-full min-w-0 rounded-sm border border-neutral-900 bg-white px-3 py-2 text-base text-neutral-900 placeholder:text-neutral-500 dark:border-neutral-100 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-400";
 
+/** A <summary> that opens extra detail, styled as a link. */
+export const summaryLinkClasses = "flex min-h-11 cursor-pointer items-center font-medium underline";
+
 export const labelClasses = "mb-1 block text-sm font-medium";
 
 /** Heading of a section inside a page (an h2, or a fieldset legend). */

@@ -3,7 +3,24 @@ import { store, type HighlightSortField, type SortOrder } from "@/lib/store";
 export const findBook = (bookTitle: string) => store.findBookByTitle(bookTitle);
 export const addBook = store.addBook;
 
-export const getRecentHighlights = () => store.getRecentHighlights(3);
+/**
+ * The three newest highlights, from different books where the newest ones allow it:
+ * after importing many books at once, the newest three would all be from the last book.
+ */
+export async function getRecentHighlights() {
+  const recent = await store.getRecentHighlights(200);
+  const picked: typeof recent = [];
+  const books = new Set<number>();
+  for (const highlight of recent) {
+    if (picked.length === 3) break;
+    if (books.has(highlight.bookId)) continue;
+    books.add(highlight.bookId);
+    picked.push(highlight);
+  }
+  // Fewer than three books: fill up with the next newest.
+  const rest = recent.filter((highlight) => !picked.includes(highlight));
+  return [...picked, ...rest].slice(0, 3);
+}
 export const getAllHighlights = (sortOption: string, sortOrder: SortOrder) =>
   store.getHighlights(sortOption as HighlightSortField, sortOrder);
 export const getStarredHighlights = () => store.getStarredHighlights();

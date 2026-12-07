@@ -3,6 +3,7 @@ import { store, toLocalDay } from "@/lib/store";
 export const getReviewBook = (bookId: number) => store.getBook(bookId);
 export const setHighlightStarred = (highlightId: number, starred: boolean) => store.updateHighlight(highlightId, { starred });
 export const getReviewDays = () => store.getReviewDays();
+export const hasHighlights = async () => (await store.getRecentHighlights(1)).length > 0;
 
 /** Saves a finished review: reviewed and deleted highlights, plus today as a review day. */
 export function completeDailyReview(reviewedIds: number[], deletedIds: number[]) {

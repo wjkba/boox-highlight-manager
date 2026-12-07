@@ -3,9 +3,12 @@ import type { ImportSourceId } from "../sources";
 type SourceCopy = {
   /** Option in the "Import from" picker. */
   option: string;
+  /** The e-reader, as a heading in Help. */
+  reader: string;
   title: string;
   description: string;
-  fileLabel: string;
+  /** The file button. */
+  chooseLabel: string;
   /** What the file is, for "check that this is …" errors. */
   fileName: string;
 };
@@ -14,24 +17,27 @@ type SourceCopy = {
 export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
   boox: {
     option: "Boox annotations (TXT)",
+    reader: "Boox",
     title: "Boox annotations",
     description: "The TXT files Boox exports from each book's annotations. Choose as many as you like at once.",
-    fileLabel: "Annotations files (.txt)",
+    chooseLabel: "Choose annotation files",
     fileName: "a Boox annotations TXT export",
   },
   kindle: {
     option: "Kindle clippings (TXT)",
+    reader: "Kindle",
     title: "Kindle clippings",
     description:
       "My Clippings.txt from the documents folder on your Kindle. It holds every book, and you choose which to import.",
-    fileLabel: "Clippings file (.txt)",
+    chooseLabel: "Choose My Clippings.txt",
     fileName: "a Kindle My Clippings.txt file",
   },
   koreader: {
     option: "KOReader highlights (JSON)",
+    reader: "KOReader",
     title: "KOReader highlights",
     description: "The JSON files KOReader exports for each book. Choose as many as you like at once.",
-    fileLabel: "Highlights files (.json)",
+    chooseLabel: "Choose highlight files",
     fileName: "a KOReader highlights JSON export",
   },
 };

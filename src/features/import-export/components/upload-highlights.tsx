@@ -1,11 +1,12 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useRef, useState, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 import Button from "@/components/ui/button";
-import { errorTextClasses, labelClasses, metaTextClasses, sectionTitleClasses } from "@/components/ui/styles";
+import { errorTextClasses, metaTextClasses, sectionTitleClasses, summaryLinkClasses } from "@/components/ui/styles";
 import { isSampleLoaded, removeSampleLibrary } from "@/lib/sample";
 import { countHighlights, getExportBooks, importHighlights } from "../api";
 import { combineExports, type ImportSource } from "../sources";
 import { tidyBookKey } from "../sources/boox/title";
+import ExportSteps from "./export-steps";
 import ReviewBooks, { type DraftBook } from "./review-books";
 import { SOURCE_COPY } from "./source-copy";
 
@@ -14,11 +15,13 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 type Step =
   | { name: "pick" }
-  | { name: "review"; drafts: DraftBook[]; skippedNotes: number; unreadable: string[] }
+  | { name: "review"; drafts: DraftBook[]; files: number; skippedNotes: number; unreadable: string[] }
   | { name: "done"; books: number; skippedDuplicates: boolean; libraryHighlights?: number };
 
 /** Given on the welcome screen, where the first import leads into the first review. */
 export type FirstRun = {
+  /** Called whenever the form changes step. */
+  onStep: (step: Step["name"]) => void;
   /** Saving started: keep this form on screen while the library fills up. */
   onSaving: () => void;
   onClose: () => void;
@@ -26,28 +29,40 @@ export type FirstRun = {
 
 const errorMessage = (reason: unknown, fallback: string) => (reason instanceof Error ? reason.message : fallback);
 
-/** Pick one or more export files, check the books they hold, save them. */
-export default function UploadHighlights({ source, firstRun }: { source: ImportSource; firstRun?: FirstRun }) {
+type UploadHighlightsProps = {
+  source: ImportSource;
+  /** The source picker, shown until files are chosen. */
+  picker?: ReactNode;
+  firstRun?: FirstRun;
+};
+
+/** Choose one or more export files, check the books they hold, save them. */
+export default function UploadHighlights({ source, picker, firstRun }: UploadHighlightsProps) {
   const copy = SOURCE_COPY[source.id];
   const [step, setStep] = useState<Step>({ name: "pick" });
-  const [files, setFiles] = useState<File[]>([]);
+  const [reading, setReading] = useState(0);
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState<{ book: number; of: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
-  function startOver() {
-    setFiles([]);
-    setError(null);
-    setStep({ name: "pick" });
+  function goTo(next: Step) {
+    setStep(next);
+    firstRun?.onStep(next.name);
   }
 
-  async function readFiles() {
+  function startOver() {
     setError(null);
-    if (files.length === 0) return setError("Choose a file first.");
+    goTo({ name: "pick" });
+  }
+
+  async function readFiles(files: File[]) {
+    setError(null);
+    if (files.length === 0) return;
     const tooLarge = files.find((file) => file.size > MAX_FILE_SIZE);
     if (tooLarge) return setError(`${tooLarge.name} is larger than 20 MB.`);
-    setBusy(true);
+    setReading(files.length);
     try {
       const contents = await Promise.all(files.map(async (file) => ({ name: file.name, content: await file.text() })));
       const { books, skippedNotes, unreadable } = combineExports(source, contents);
@@ -56,11 +71,12 @@ export default function UploadHighlights({ source, firstRun }: { source: ImportS
         if (contents.length === 1) source.parse(contents[0].content, contents[0].name);
         throw new Error(`No highlights found. Check that ${files.length === 1 ? "this is" : "these are"} ${copy.fileName}.`);
       }
-      setStep({ name: "review", drafts: books.map((book) => ({ ...book, include: true })), skippedNotes, unreadable });
+      const drafts = books.map((book) => ({ ...book, include: true }));
+      goTo({ name: "review", drafts, files: files.length, skippedNotes, unreadable });
     } catch (reason) {
       setError(errorMessage(reason, "Could not read this file."));
     } finally {
-      setBusy(false);
+      setReading(0);
     }
   }
 
@@ -86,7 +102,7 @@ export default function UploadHighlights({ source, firstRun }: { source: ImportS
         skippedDuplicates ||= skipped;
       }
       const libraryHighlights = firstRun ? await countHighlights() : undefined;
-      setStep({ name: "done", books: chosen.length, skippedDuplicates, libraryHighlights });
+      goTo({ name: "done", books: chosen.length, skippedDuplicates, libraryHighlights });
     } catch (reason) {
       setError(errorMessage(reason, "Could not save these highlights. Try again."));
     } finally {
@@ -100,6 +116,7 @@ export default function UploadHighlights({ source, firstRun }: { source: ImportS
     return (
       <ReviewBooks
         drafts={drafts}
+        files={step.files}
         skippedNotes={step.skippedNotes}
         unreadable={step.unreadable}
         busy={busy}
@@ -148,11 +165,11 @@ export default function UploadHighlights({ source, firstRun }: { source: ImportS
           </output>
           <p className={metaTextClasses}>
             {step.skippedDuplicates && "Highlights already in your library were skipped. "}
-            You can import another file or view your highlights.
+            You can import more files or view your highlights.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button text="Import another" onClick={startOver} />
+          <Button text="Import more" onClick={startOver} />
           <Button text="View highlights" onClick={() => navigate("/all")} />
         </div>
       </div>
@@ -160,44 +177,45 @@ export default function UploadHighlights({ source, firstRun }: { source: ImportS
   }
 
   return (
-    <form
-      className="grid gap-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        void readFiles();
-      }}
-    >
+    <div className="grid gap-4">
+      {picker}
       <div>
         <h2 className={sectionTitleClasses}>{copy.title}</h2>
-        <p className={metaTextClasses}>
-          {copy.description}{" "}
-          <Link to="/help" className="underline">
-            How to get this file
-          </Link>
-        </p>
+        <p className={metaTextClasses}>{copy.description}</p>
       </div>
-      <div>
-        <label htmlFor="import-file" className={labelClasses}>
-          {copy.fileLabel}
-        </label>
-        <input
-          id="import-file"
-          className="w-full"
-          type="file"
-          accept={source.accept}
-          multiple
-          onChange={(event) => {
-            setFiles(Array.from(event.target.files ?? []));
-            setError(null);
-          }}
-        />
-      </div>
+      <details className="group">
+        <summary className={summaryLinkClasses}>
+          How to export from {copy.reader}
+        </summary>
+        <div className="pb-2 pt-1">
+          <ExportSteps sourceId={source.id} />
+        </div>
+      </details>
       {isSampleLoaded() && (
         <p className={metaTextClasses}>The sample highlights are removed when you save your own.</p>
       )}
+      <input
+        ref={fileInput}
+        id="import-file"
+        className="hidden"
+        type="file"
+        accept={source.accept}
+        multiple
+        onChange={(event) => {
+          const files = Array.from(event.target.files ?? []);
+          // Choosing the same files again after an error still counts as a change.
+          event.target.value = "";
+          void readFiles(files);
+        }}
+      />
       {error && <p className={errorTextClasses} role="alert">{error}</p>}
-      <Button type="submit" text={busy ? "Reading…" : "Upload"} disabled={busy} className="w-full" />
-    </form>
+      <Button
+        text={reading ? `Reading ${reading === 1 ? "the file" : `${reading} files`}…` : copy.chooseLabel}
+        disabled={reading > 0}
+        onClick={() => fileInput.current?.click()}
+        className="min-h-14 w-full border-2"
+      />
+    </div>
   );
 }
 

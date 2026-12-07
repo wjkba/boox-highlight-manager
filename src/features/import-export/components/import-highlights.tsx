@@ -17,7 +17,7 @@ function rememberedSource(): ImportSourceId {
   }
 }
 
-/** Source picker and upload form. Remembers the last source picked on this device. */
+/** Source picker and import form. Remembers the last source picked on this device. */
 export default function ImportHighlights({ firstRun }: { firstRun?: FirstRun }) {
   const [sourceId, setSourceId] = useState(rememberedSource);
 
@@ -30,21 +30,20 @@ export default function ImportHighlights({ firstRun }: { firstRun?: FirstRun }) 
     }
   }
 
-  return (
-    <section className="grid gap-4">
-      <div>
-        <label htmlFor="import-source" className={labelClasses}>
-          Import from
-        </label>
-        <Select id="import-source" value={sourceId} onChange={(event) => pick(event.target.value as ImportSourceId)}>
-          {SOURCE_IDS.map((id) => (
-            <option key={id} value={id}>
-              {SOURCE_COPY[id].option}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <UploadHighlights key={sourceId} source={importSources[sourceId]} firstRun={firstRun} />
-    </section>
+  const picker = (
+    <div>
+      <label htmlFor="import-source" className={labelClasses}>
+        Import from
+      </label>
+      <Select id="import-source" value={sourceId} onChange={(event) => pick(event.target.value as ImportSourceId)}>
+        {SOURCE_IDS.map((id) => (
+          <option key={id} value={id}>
+            {SOURCE_COPY[id].option}
+          </option>
+        ))}
+      </Select>
+    </div>
   );
+
+  return <UploadHighlights key={sourceId} source={importSources[sourceId]} picker={picker} firstRun={firstRun} />;
 }

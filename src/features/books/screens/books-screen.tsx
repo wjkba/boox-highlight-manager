@@ -38,7 +38,7 @@ export default function BooksPage() {
           title="No books yet"
           action={<Button text="Import highlights" onClick={() => navigate("/import")} />}
         >
-          Books appear here once you import highlights from Boox or KOReader.
+          Books appear here once you import highlights from Boox, Kindle or KOReader.
         </EmptyState>
       </Page>
     );

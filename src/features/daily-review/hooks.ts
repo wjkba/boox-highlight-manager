@@ -1,9 +1,11 @@
 import { useStoreQuery } from "@/lib/store";
-import { getReviewBook, getReviewDays } from "./api";
+import { getReviewBook, getReviewDays, hasHighlights } from "./api";
 import { reviewStatus, type ReviewStatus } from "./streak";
 
 export type { ReviewStatus } from "./streak";
 
+/** Undefined while loading. */
+export const useHasHighlights = () => useStoreQuery(hasHighlights);
 export const useReviewBook = (bookId: number | undefined) =>
   useStoreQuery(async () => (bookId === undefined ? undefined : getReviewBook(bookId)), [bookId]);
 
