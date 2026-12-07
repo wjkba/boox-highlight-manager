@@ -6,8 +6,8 @@
 
 <p align="center">
   <b>Your e-reader highlights, back every day.</b><br>
-  Import what you highlighted on a Kindle, a Boox or in KOReader.<br>
-  Each day Eink Highlights shows you five of them again, on your phone, your computer or the e-reader itself.
+  Import what you highlighted on a Boox, a Kindle or in KOReader.<br>
+  Each day you get five of them back, on your phone, your computer or the e-reader itself.
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   &nbsp;·&nbsp;
   <a href="#on-your-own-server"><b>Host it yourself</b></a>
   &nbsp;·&nbsp;
-  <a href="https://eink-highlights.netlify.app/help">Getting highlights off your e-reader</a>
+  <a href="https://eink-highlights.netlify.app/help">Get your highlights off the e-reader</a>
 </p>
 
 <p align="center">
@@ -29,39 +29,66 @@
 A free, open-source and self-hostable take on Readwise's daily review, made
 for people who read on an e-reader.
 
-## What it does
+## How it works
 
-Copy My Clippings.txt off your Kindle, export a book's annotations from your
-Boox (NeoReader saves them as a text file) or from KOReader as JSON, and import
-the file. You check the titles and authors, and the highlights land under their
-books. The Kindle file holds every book, so you pick which ones to bring in,
-and importing it again later only adds what's new.
+1. **Export your highlights.** NeoReader on a Boox saves each book's
+   annotations as a text file, a Kindle keeps all of them in My Clippings.txt,
+   and KOReader exports JSON.
+2. **Import the files.** Choose them all at once, check the titles and
+   authors, and save. Importing the same book again later only adds what's new.
+3. **Review five a day.** The home screen offers a short review of
+   highlights you haven't seen for at least a week. Both are only defaults:
+   change either one in Settings at any time.
 
-Every day the home screen offers a short review: five highlights you haven't
-seen for at least a week. Finishing it keeps your streak going. Both numbers
-can be changed in Settings, and books you'd rather not revisit can be left out.
+No export files at hand? The welcome screen has a sample library of
+public-domain books to look around with, and you can remove it in one tap.
 
-Besides that there are lists, stars, a Markdown export for each book and a
-full backup as a single JSON file.
+## Features
 
-The interface is built around e-ink screens: black and white, no animations,
-44 px tap targets, and every screen is checked in the Boox browser. On a phone
-or computer it installs as an app, and there's a dark theme for screens that
-aren't e-ink.
+- **Daily review** with a streak. You choose how many highlights you get and
+  how long one rests before it can come back, and you can leave whole books out.
+- **Boox, Kindle and KOReader imports.** Many files go in at once, and Boox
+  titles lose their file-name noise (author names, underscores, download-site tails).
+- **Stars, lists and search** across all your highlights.
+- **Markdown export** for each book, and a **full backup** as a single JSON file.
+- **Made for e-ink:** black and white, no animations, 44 px tap targets, tested
+  on a Boox. On a phone or computer it installs as an app, with a dark theme
+  for screens that aren't e-ink.
 
-<p align="center">
-  <img alt="Home on a phone" src="assets/screenshots/mobile-home.png" width="30%">
-  <img alt="Books on a phone" src="assets/screenshots/mobile-books.png" width="30%">
-  <img alt="Picking which books to bring in from a Kindle's My Clippings.txt" src="assets/screenshots/mobile-kindle.png" width="30%">
-</p>
+<table>
+  <tr>
+    <td width="33%"><img alt="Home on a phone" src="assets/screenshots/mobile-home.png"></td>
+    <td width="33%"><img alt="Checking the books from an import before saving" src="assets/screenshots/mobile-kindle.png"></td>
+    <td width="33%"><img alt="Books on a phone" src="assets/screenshots/mobile-books.png"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Home</sub></td>
+    <td align="center"><sub>Checking an import</sub></td>
+    <td align="center"><sub>Books</sub></td>
+  </tr>
+</table>
+
+## Supported e-readers
+
+| E-reader | What to import | How to get it |
+| --- | --- | --- |
+| Boox (NeoReader) | One annotations `.txt` per book | [Steps](https://eink-highlights.netlify.app/help#boox) |
+| Kindle | `My Clippings.txt`, with every book in it | [Steps](https://eink-highlights.netlify.app/help#kindle) |
+| KOReader | One highlights `.json` per book | [Steps](https://eink-highlights.netlify.app/help#koreader) |
+
+You can also type in highlights by hand.
 
 ## Two ways to use it
 
 ### In your browser
 
-Open [eink-highlights.netlify.app](https://eink-highlights.netlify.app/) and import a
-file. There is no account and no server: the library lives in that browser's
-storage, so make a backup now and then.
+Open [eink-highlights.netlify.app](https://eink-highlights.netlify.app/) and
+import your files. There is no account and no server: the library lives in that
+browser's storage.
+
+> [!TIP]
+> Make a backup now and then (More → Export). It's one JSON file, and it
+> imports into any later version.
 
 ### On your own server
 
@@ -78,10 +105,11 @@ two.
 
 ![A highlight added on a phone appears on the desktop a moment later](assets/sync.gif)
 
-The image is about 110 MB (Bun and SQLite) and runs on amd64 and arm64, so a
-Raspberry Pi works. Sign-in goes through your reverse proxy, or OpenID Connect (beta).
-Setup, backups and moving your library over from the browser version are in
-[docs/self-hosting.md](docs/self-hosting.md).
+- The image is about 110 MB (Bun and SQLite) and runs on amd64 and arm64, so a
+  Raspberry Pi works.
+- Sign-in goes through your reverse proxy, or OpenID Connect (beta).
+- Setup, backups and moving your library over from the browser version are in
+  [docs/self-hosting.md](docs/self-hosting.md).
 
 ## Status
 
@@ -89,13 +117,11 @@ The app is at 0.x. The browser version has had real users for a while; the
 self-hosted server is new, and the sync protocol may still change before 1.0.
 Backups made by any version keep importing into newer ones.
 
-## PRs and issues are welcome
+## Contributing
 
-Contributions are welcome. Please open an
-[issue](https://github.com/wjkba/eink-highlights/issues) to report a bug
-or suggest an improvement, or submit a
-[pull request](https://github.com/wjkba/eink-highlights/pulls) with a
-proposed change.
+Bug reports and ideas are welcome as
+[issues](https://github.com/wjkba/eink-highlights/issues), and changes as
+[pull requests](https://github.com/wjkba/eink-highlights/pulls).
 
 ## Development
 
@@ -110,8 +136,8 @@ pnpm test
 pnpm lint
 ```
 
-The screenshots above come from a sample library of public-domain books
-(`scripts/sample-library.ts`). To retake them after a UI change:
+The screenshots come from the sample library in `src/lib/sample/library.ts`.
+To retake them after a UI change:
 
 ```sh
 pnpm exec playwright install chromium   # once
@@ -122,5 +148,5 @@ bun scripts/screenshots.ts --gif        # needs ffmpeg for the GIF
 
 [AGPL-3.0](LICENSE)
 
-Eink Highlights was called Onyx Boox Highlight Manager until version 0.9. It is not
-affiliated with Onyx or BOOX.
+Eink Highlights was called Onyx Boox Highlight Manager until version 0.9. It is
+not affiliated with Onyx or BOOX.
