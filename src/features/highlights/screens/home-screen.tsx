@@ -14,10 +14,20 @@ import type { Book, Highlight } from "@/lib/store";
 
 const NO_HIGHLIGHTS: Highlight[] = [];
 
-function sourceLine(books: Record<number, Book> | undefined, bookId: number) {
-  if (!books) return "\u00a0"; // keep the line's height while books load
-  const book = books[bookId];
-  return book ? `${book.bookTitle} · ${book.bookAuthor}` : "Book details unavailable";
+/**
+ * "Title · Author" on one line in the single-column layout. In the three-column
+ * grid the title and author get a line each, cut short instead of wrapping.
+ */
+function SourceLine({ book, loading }: { book: Book | undefined; loading: boolean }) {
+  if (loading) return <span className="block">{"\u00a0"}</span>; // keep the line's height while books load
+  if (!book) return <span className="block truncate">Book details unavailable</span>;
+  return (
+    <span className="block truncate">
+      <span className="sm:block sm:truncate">{book.bookTitle}</span>
+      <span className="sm:hidden"> · </span>
+      <span className="sm:block sm:truncate">{book.bookAuthor}</span>
+    </span>
+  );
 }
 
 export default function Home({
@@ -95,7 +105,7 @@ export default function Home({
                   >
                     <span className="line-clamp-5 font-literata leading-relaxed">{highlight.quote}</span>
                     <cite className={`mt-auto pt-3 not-italic ${metaTextClasses}`}>
-                      {sourceLine(books, highlight.bookId)}
+                      <SourceLine book={books?.[highlight.bookId]} loading={!books} />
                     </cite>
                   </Link>
                 </li>
