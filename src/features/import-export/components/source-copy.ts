@@ -15,8 +15,8 @@ export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
   boox: {
     option: "Boox annotations (TXT)",
     title: "Boox annotations",
-    description: "The TXT file Boox exports from a book's annotations.",
-    fileLabel: "Annotations file (.txt)",
+    description: "The TXT files Boox exports from each book's annotations. Choose as many as you like at once.",
+    fileLabel: "Annotations files (.txt)",
     fileName: "a Boox annotations TXT export",
   },
   kindle: {
@@ -30,8 +30,8 @@ export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
   koreader: {
     option: "KOReader highlights (JSON)",
     title: "KOReader highlights",
-    description: "The JSON file KOReader exports for a book.",
-    fileLabel: "Highlights file (.json)",
+    description: "The JSON files KOReader exports for each book. Choose as many as you like at once.",
+    fileLabel: "Highlights files (.json)",
     fileName: "a KOReader highlights JSON export",
   },
 };

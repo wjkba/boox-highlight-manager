@@ -26,13 +26,17 @@ export default function HelpPage() {
         <Steps title="Boox">
           <li>Open the book and tap the screen to bring up the menu.</li>
           <li>Open the table of contents, then Annotations.</li>
-          <li>Tap Select All, then Export. Boox saves the annotations as a TXT file.</li>
-          <li>Import that file. Each file holds one book.</li>
+          <li>Tap Select All, then Export. Boox saves the annotations as a TXT file. Repeat for each book.</li>
+          <li>
+            On the Boox, import them all at once: tap the file field and choose Files, search for "annotation", then
+            choose Select all from the ⋮ menu and tap Select. Exporting a book again later is fine: only new
+            highlights are added.
+          </li>
         </Steps>
         <Steps title="KOReader">
           <li>Open the book, then the tools menu (the wrench), and choose Export highlights.</li>
           <li>Turn on JSON among the export formats, then export the notes of this book.</li>
-          <li>Import the JSON file. Each file holds one book.</li>
+          <li>Repeat for each book, then import all the JSON files at once.</li>
         </Steps>
       </div>
     </Page>

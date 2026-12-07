@@ -4,6 +4,7 @@ import { parseKoreaderText } from "./koreader";
 import type { ImportSource, ImportSourceId, ParsedBook } from "./types";
 
 export type { ImportSource, ImportSourceId, ParsedBook, ParsedExport } from "./types";
+export { combineExports } from "./combine";
 
 const oneBook = (book: ParsedBook) => ({ books: [book], skippedNotes: 0 });
 
