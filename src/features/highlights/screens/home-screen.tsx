@@ -3,13 +3,15 @@ import Button from "@/components/ui/button";
 import Page from "@/components/ui/page";
 import {
   cardClasses,
+  errorTextClasses,
   metaTextClasses,
   pressableCardClasses,
   sectionDividerClasses,
   sectionTitleClasses,
 } from "@/components/ui/styles";
-import type { ElementType } from "react";
+import { useState, type ElementType } from "react";
 import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
+import { canTrySample, isSampleLoaded, loadSampleLibrary, removeSampleLibrary } from "@/lib/sample";
 import type { Book, Highlight } from "@/lib/store";
 
 const NO_HIGHLIGHTS: Highlight[] = [];
@@ -30,12 +32,95 @@ function SourceLine({ book, loading }: { book: Book | undefined; loading: boolea
   );
 }
 
+/** Runs a sample library action, with its error shown in place. */
+function useSampleAction() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    try {
+      await action();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Something went wrong. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { busy, error, run };
+}
+
+function TrySample({ onLoaded }: { onLoaded: () => void }) {
+  const { busy, error, run } = useSampleAction();
+  return (
+    <section className="grid gap-3">
+      <div>
+        <h2 className={sectionTitleClasses}>No export files at hand?</h2>
+        <p className={metaTextClasses}>
+          Look around with highlights from public-domain books. You can remove them in one tap.
+        </p>
+      </div>
+      {error && <p className={errorTextClasses} role="alert">{error}</p>}
+      <Button
+        text={busy ? "Loading…" : "Try it with sample highlights"}
+        disabled={busy}
+        onClick={() =>
+          void run(async () => {
+            await loadSampleLibrary();
+            onLoaded();
+          })
+        }
+        className="w-full"
+      />
+    </section>
+  );
+}
+
+function SampleBanner({ onRemoved }: { onRemoved: () => void }) {
+  const { busy, error, run } = useSampleAction();
+  return (
+    <section
+      aria-label="Sample highlights"
+      className={`${cardClasses} flex flex-col gap-2 border-dashed p-4 sm:flex-row sm:items-center sm:justify-between lg:px-5`}
+    >
+      <div>
+        <p>You’re looking at sample highlights.</p>
+        {error && <p className={errorTextClasses} role="alert">{error}</p>}
+      </div>
+      <Button
+        variant="ghost"
+        text={busy ? "Removing…" : "Remove and import mine"}
+        disabled={busy}
+        onClick={() =>
+          void run(async () => {
+            await removeSampleLibrary();
+            onRemoved();
+          })
+        }
+        className="w-full shrink-0 underline sm:w-auto"
+      />
+    </section>
+  );
+}
+
+const WELCOME_STEPS = [
+  <>
+    Export highlights from your e-reader.{" "}
+    <Link to="/help" className="underline">
+      How to export
+    </Link>
+  </>,
+  "Import the files here.",
+  "Every day, 5 of them come back for a short review.",
+];
+
 export default function Home({
   ImportDatabaseComponent,
   ImportHighlightsComponent,
   reviewStatus,
 }: {
   ImportDatabaseComponent: ElementType;
+  /** Gets `firstRun`, so the welcome form stays on screen while it saves. */
   ImportHighlightsComponent: ElementType;
   /** Undefined while loading. */
   reviewStatus: { completedToday: boolean; streak: number } | undefined;
@@ -46,14 +131,18 @@ export default function Home({
   // Treated as done while loading, so the review prompt doesn't flash.
   const isReviewCompleted = reviewStatus?.completedToday ?? true;
   const streakCount = reviewStatus?.streak ?? 0;
+  // Keeps the welcome form up while the first import saves, book by book.
+  const [importing, setImporting] = useState(false);
+  const [sampleLoaded, setSampleLoaded] = useState(isSampleLoaded);
 
   // Avoid flashing the welcome screen while the database is still loading.
   if (highlights === undefined) return null;
 
-  if (highlights && highlights.length > 0)
+  if (highlights.length > 0 && !importing)
     return (
       <Page title="Home">
         <div className="grid gap-8">
+          {sampleLoaded && <SampleBanner onRemoved={() => setSampleLoaded(false)} />}
           <section
             aria-labelledby="home-review"
             className={`${cardClasses} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between lg:px-5`}
@@ -121,11 +210,31 @@ export default function Home({
   return (
     <Page
       title="Welcome"
-      description="Import your highlights to get started. Everything stays on this device."
+      description="Get back the passages you highlighted, a few each day, instead of leaving them in your e-reader. Everything stays on this device."
       width="narrow"
     >
       <div className="grid gap-10">
-        <ImportHighlightsComponent />
+        <ol className="grid gap-3">
+          {WELCOME_STEPS.map((step, index) => (
+            <li key={index} className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className={`grid size-7 shrink-0 place-items-center tabular-nums ${cardClasses} text-sm font-medium`}
+              >
+                {index + 1}
+              </span>
+              <span className="pt-0.5">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <ImportHighlightsComponent
+          firstRun={{ onSaving: () => setImporting(true), onClose: () => setImporting(false) }}
+        />
+        {canTrySample && !importing && (
+          <div className={sectionDividerClasses}>
+            <TrySample onLoaded={() => setSampleLoaded(true)} />
+          </div>
+        )}
         <section className={sectionDividerClasses}>
           <ImportDatabaseComponent />
         </section>

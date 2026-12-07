@@ -18,6 +18,8 @@ type ReviewBooksProps = {
   /** Chosen files with no highlights in them. */
   unreadable: string[];
   busy: boolean;
+  /** "Saving book 5 of 27…" while a many-book save runs. */
+  progress: string | null;
   error: string | null;
   onChange: (index: number, changes: Partial<DraftBook>) => void;
   onSave: () => void;
@@ -87,7 +89,7 @@ function BookRow({ draft, index, onChange }: BookProps) {
 }
 
 /** Title and author check before saving. A file with many books gets a checkbox per book. */
-export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, error, onChange, onSave, onCancel }: ReviewBooksProps) {
+export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, progress, error, onChange, onSave, onCancel }: ReviewBooksProps) {
   const isSingle = drafts.length === 1;
   const chosen = drafts.filter((draft) => draft.include);
   const highlightCount = drafts.reduce((sum, draft) => sum + draft.highlights.length, 0);
@@ -136,6 +138,7 @@ export default function ReviewBooks({ drafts, skippedNotes, unreadable, busy, er
       )}
 
       {error && <p className={errorTextClasses} role="alert">{error}</p>}
+      {progress && <output className={`block ${metaTextClasses}`}>{progress}</output>}
       <div className="grid gap-2 sm:grid-cols-2">
         <Button
           type="submit"
