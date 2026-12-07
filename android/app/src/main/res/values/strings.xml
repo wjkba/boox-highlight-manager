@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Highlights Export</string>
+    <string name="title">Export your highlights</string>
+    <string name="intro">Saves every highlight you made in NeoReader, from all your books, as one file in Downloads. Import that file in Eink Highlights.</string>
+    <string name="export">Export all highlights</string>
+    <string name="exporting">Exporting…</string>
+    <string name="saved">Saved %1$s from %2$s to Downloads as %3$s.\n\nIn Eink Highlights, open Import, choose Boox, and pick this file.</string>
+    <plurals name="highlights">
+        <item quantity="one">%d highlight</item>
+        <item quantity="other">%d highlights</item>
+    </plurals>
+    <plurals name="books">
+        <item quantity="one">%d book</item>
+        <item quantity="other">%d books</item>
+    </plurals>
+    <string name="empty">NeoReader has no highlights yet.</string>
+    <string name="no_neoreader">Could not read NeoReader\'s highlights. This app works on a Boox with its built-in NeoReader.</string>
+    <string name="failed">Could not save the file: %1$s</string>
+</resources>

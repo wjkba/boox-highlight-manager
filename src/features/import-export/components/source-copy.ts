@@ -16,12 +16,13 @@ type SourceCopy = {
 /** How each import source is described. Listed in the order the picker shows them; the first is the default. */
 export const SOURCE_COPY: Record<ImportSourceId, SourceCopy> = {
   boox: {
-    option: "Boox annotations (TXT)",
+    option: "Boox highlights (JSON or TXT)",
     reader: "Boox",
-    title: "Boox annotations",
-    description: "The TXT files Boox exports from each book's annotations. Choose as many as you like at once.",
-    chooseLabel: "Choose annotation files",
-    fileName: "a Boox annotations TXT export",
+    title: "Boox highlights",
+    description:
+      "The file the Highlights Export app saves with every book at once, or the TXT files NeoReader exports for each book. Choose as many as you like at once.",
+    chooseLabel: "Choose highlight files",
+    fileName: "a Highlights Export file or a Boox annotations TXT export",
   },
   kindle: {
     option: "Kindle clippings (TXT)",

@@ -4,13 +4,19 @@ import type { ImportSourceId } from "../sources";
 /** How to get each source's export files off the e-reader. */
 const STEPS: Record<ImportSourceId, ReactNode[]> = {
   boox: [
-    "Open the book and tap the screen to bring up the menu.",
-    "Open the table of contents, then Annotations.",
-    "Tap Select All, then Export. Boox saves the annotations as a TXT file. Repeat for each book.",
     <>
-      On the Boox, import them all at once: tap Choose annotation files and choose Files, search for
-      "annotation", then choose Select all from the ⋮ menu and tap Select. Exporting a book again later is
-      fine: only new highlights are added.
+      On the Boox, install Highlights Export from the{" "}
+      <a className="underline" href="https://github.com/wjkba/eink-highlights/releases/latest">
+        latest release
+      </a>{" "}
+      (the APK file).
+    </>,
+    "Open it and tap Export all highlights. It saves every book's highlights to one file in Downloads.",
+    "Tap Choose highlight files and choose Files, open Downloads from the ☰ menu and tap the boox-highlights file. Exporting again later is fine: only new highlights are added.",
+    <>
+      Without the app, export each book from NeoReader: open the table of contents, then Annotations, tap Select
+      All, then Export. To import them all at once, tap Choose highlight files and choose Files, search for
+      "annotation", then choose Select all from the ⋮ menu and tap Select.
     </>,
   ],
   kindle: [
