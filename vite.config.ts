@@ -14,7 +14,7 @@ export default defineConfig({
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
       manifest: {
         name: "Eink Highlights",
-        short_name: "Eink Highlights",
+        short_name: "Highlights",
         description: "Your e-reader highlights, back every day",
         icons: [
           {
