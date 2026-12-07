@@ -1,6 +1,6 @@
 import FocusHeader from "@/components/layout/focus-header";
 import { completeDailyReview, getDailyReviewQuotes, setHighlightStarred } from "../api";
-import { useReviewBook, useReviewStatus } from "../hooks";
+import { useHasHighlights, useReviewBook, useReviewStatus } from "../hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Highlight } from "@/lib/store";
 import Button from "@/components/ui/button";
@@ -59,6 +59,7 @@ export default function DailyReviewPage({
   const [isStarUpdating, setIsStarUpdating] = useState(false);
   const starMutationInFlight = useRef(false);
   const reviewStatus = useReviewStatus();
+  const libraryHasHighlights = useHasHighlights();
   const reviewIsCompleted = reviewStatus?.completedToday ?? false;
   const navigate = useNavigate();
   const activeBook = useReviewBook(activeHighlight?.bookId);
@@ -176,7 +177,7 @@ export default function DailyReviewPage({
     );
   }
 
-  if (isLoading || reviewStatus === undefined) {
+  if (isLoading || reviewStatus === undefined || libraryHasHighlights === undefined) {
     return (
       <ReviewShell busy>
         <Page title="Daily review" width="reading">
@@ -223,7 +224,7 @@ export default function DailyReviewPage({
       <ReviewShell>
         <Page title="Daily review" width="reading">
           <EmptyState
-            title="Nothing is due today"
+            title={libraryHasHighlights === false ? "No highlights yet" : "Nothing is due today"}
             action={
               <Button
                 text="Import highlights"
@@ -232,8 +233,9 @@ export default function DailyReviewPage({
               />
             }
           >
-            Import more highlights or return tomorrow for another quiet reading
-            session.
+            {libraryHasHighlights === false
+              ? "Import highlights from your e-reader, and a few of them will come back here each day."
+              : "Every highlight has come up recently. Come back tomorrow, or import more."}
           </EmptyState>
         </Page>
       </ReviewShell>
@@ -246,7 +248,7 @@ export default function DailyReviewPage({
       <ReviewShell>
         <Page title="Daily review" width="reading">
           <EmptyState
-            title="Done for today"
+            title={streak > 1 ? `Done for today · ${streak} days in a row` : "Done for today"}
             action={
               <Button
                 text="Back to home"
@@ -256,11 +258,10 @@ export default function DailyReviewPage({
             }
           >
             <output aria-live="polite" className="grid gap-1">
-              <span>You’ve completed your review for today.</span>
-              <span className={`tabular-nums ${metaTextClasses}`}>{streak}-day streak</span>
+              <span>A new set of highlights will be waiting tomorrow. Starred ones stay in Starred.</span>
               {toDeleteIds.length > 0 && (
                 <span className={metaTextClasses}>
-                  Deleted {toDeleteIds.length} highlights
+                  Deleted {toDeleteIds.length === 1 ? "1 highlight" : `${toDeleteIds.length} highlights`}
                 </span>
               )}
             </output>
