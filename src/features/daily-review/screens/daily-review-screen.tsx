@@ -223,20 +223,23 @@ export default function DailyReviewPage({
     return (
       <ReviewShell>
         <Page title="Daily review" width="reading">
-          <EmptyState
-            title={libraryHasHighlights === false ? "No highlights yet" : "Nothing is due today"}
-            action={
-              <Button
-                text="Import highlights"
-                onClick={() => navigate("/import")}
-                className="w-full sm:w-auto"
-              />
-            }
-          >
-            {libraryHasHighlights === false
-              ? "Import highlights from your e-reader, and a few of them will come back here each day."
-              : "Every highlight has come up recently. Come back tomorrow, or import more."}
-          </EmptyState>
+          {libraryHasHighlights === false ? (
+            <EmptyState
+              title="No highlights yet"
+              action={
+                <Button text="Import highlights" onClick={() => navigate("/import")} className="w-full sm:w-auto" />
+              }
+            >
+              Import highlights from your e-reader, and a few of them will come back here each day.
+            </EmptyState>
+          ) : (
+            <EmptyState
+              title="Nothing to review"
+              action={<Button text="Open Settings" onClick={() => navigate("/settings")} className="w-full sm:w-auto" />}
+            >
+              All your books are left out of daily review. You can bring them back in Settings.
+            </EmptyState>
+          )}
         </Page>
       </ReviewShell>
     );
